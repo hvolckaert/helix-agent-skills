@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "product": "synthetic-product",
+    "version": "1.0",
+    "source_mode": "supplied",
+    "knowledge_available": false,
+    "environment": null,
+    "verified_deployed_version": "unverified"
+  },
+  "calls": [],
+  "sources": [
+    {
+      "source_id": "S1",
+      "kind": "supplied_material",
+      "origin": "supplied",
+      "project_id": "synthetic-alpha",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "document_id": "supplied-status-note",
+      "chunk_id": null,
+      "section": "Field inventory",
+      "source_ref": "supplied:status-note#field-inventory",
+      "recorded_at": "2026-11-15T12:00:00Z",
+      "search_call": null,
+      "section_call": null,
+      "supplied_by": "synthetic operator",
+      "limitations": [
+        "Only two of three fields are supplied."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "The supplied note maps field 7 value 90 to Retired.",
+      "assessment": "supported",
+      "version_specific": true,
+      "source_ids": [
+        "S1"
+      ],
+      "limitations": []
+    },
+    {
+      "claim_id": "C2",
+      "text": "The third field is not established.",
+      "assessment": "unknown",
+      "version_specific": false,
+      "source_ids": [],
+      "limitations": [
+        "No source describes the omitted field."
+      ]
+    }
+  ],
+  "decision": "partial_evidence",
+  "limitations": [
+    "Incomplete supplied inventory; no corpus or live check."
+  ],
+  "document": {
+    "document_type": "ar_form",
+    "document_status": "draft",
+    "classification": "internal",
+    "project_id": "synthetic-alpha",
+    "environment": null,
+    "product": "synthetic-product",
+    "documented_product_version": "1.0",
+    "verified_deployed_version": "unverified",
+    "generated_at": "2026-11-15T12:00:00Z",
+    "source_refs": [
+      "S1"
+    ],
+    "scope": "Supplied status note only",
+    "unknowns": [
+      "Third field and deployed version."
+    ],
+    "review_required": true,
+    "redaction_status": "pending_review"
+  },
+  "destination": {
+    "kind": "conversation",
+    "explicitly_authorized": false,
+    "outside_source_repository": false,
+    "outside_knowledge_roots": false
+  }
+}

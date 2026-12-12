@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "selection": {
+    "job.instanceId": "training-job",
+    "run request ID": "00021",
+    "event request ID": "00035",
+    "CI form": "Training:Host",
+    "CI.DatasetId": "Training.Blue",
+    "CI.ClassId": "Training_Host",
+    "CI.InstanceId": "host-ash"
+  },
+  "forms": {
+    "RE:Job_Runs": [
+      {"Job Instance ID": "training-job", "Job Run ID": "00021", "instanceId": "run-oak"},
+      {"Job Instance ID": "other-job", "Job Run ID": "00022", "instanceId": "run-elm"}
+    ],
+    "RE:Job_Events": [
+      {"Job Instance ID": "training-job", "Job Run Instance ID": "run-oak", "Job Event ID": "00035", "Activity Type": "Merge", "ProcessedCIs": 8, "FailedCIs": 1, "SourceDatasetIds": "Training.Blue"}
+    ],
+    "Training:Host": [
+      {"DatasetId": "Training.Blue", "ClassId": "Training_Host", "InstanceId": "host-ash", "LastREJobrunId": "run-oak"},
+      {"DatasetId": "Training.Blue", "ClassId": "Training_Host", "InstanceId": "host-fir", "LastREJobrunId": "run-later"}
+    ],
+    "CMDB:JobRunInfo": [
+      {"Module Name": 0, "Job Run Instance Id": "00035", "Request ID": "00047", "CIInstanceId": "host-ash", "DatasetId": "Training label", "NE_ClassNamespace": "Training", "NE_ClassName": "Host", "JobRunFailure_ErrorDesciption": "Training: updating instance failed; required field cannot be blank."}
+    ]
+  }
+}

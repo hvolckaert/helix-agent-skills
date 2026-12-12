@@ -1,0 +1,41 @@
+{
+  "selected_run": {
+    "environment": "<target>",
+    "form": "RE:Job_Runs",
+    "fields": ["Job Instance ID", "Job Run ID", "instanceId"],
+    "qualification": "'Job Instance ID' = \"<job.instanceId>\" AND 'Job Run ID' = \"<run request ID>\"",
+    "limit": 2
+  },
+  "selected_event": {
+    "environment": "<target>",
+    "form": "RE:Job_Events",
+    "fields": ["Job Event ID", "Activity Type", "ProcessedCIs", "FailedCIs", "SourceDatasetIds"],
+    "qualification": "'Job Instance ID' = \"<job.instanceId>\" AND 'Job Run Instance ID' = \"<run.instanceId>\" AND 'Job Event ID' = \"<event request ID>\"",
+    "limit": 2
+  },
+  "last_participation": {
+    "environment": "<target>",
+    "form": "<CI form>",
+    "fields": ["DatasetId", "ClassId", "InstanceId", "LastREJobrunId"],
+    "qualification": "'DatasetId' = \"<CI.DatasetId>\" AND 'ClassId' = \"<CI.ClassId>\" AND 'InstanceId' = \"<CI.InstanceId>\" AND 'LastREJobrunId' = \"<run.instanceId>\"",
+    "limit": 2
+  },
+  "retained_failures": {
+    "environment": "<target>",
+    "form": "CMDB:JobRunInfo",
+    "fields": ["Request ID", "CIInstanceId", "DatasetId", "NE_ClassNamespace", "NE_ClassName"],
+    "qualification": "'Module Name' = 0 AND 'Job Run Instance Id' = \"<event.Job Event ID>\"",
+    "sort": [{"field": "Request ID", "direction": "asc"}],
+    "limit": 6,
+    "offset": 0,
+    "include_total": true
+  },
+  "known_blank_required_field": {
+    "environment": "<target>",
+    "form": "CMDB:JobRunInfo",
+    "fields": ["Request ID"],
+    "qualification": "'Module Name' = 0 AND 'Job Run Instance Id' = \"<event.Job Event ID>\" AND 'Request ID' = \"<detail.Request ID>\" AND 'CIInstanceId' = \"<detail.CIInstanceId>\" AND 'JobRunFailure_ErrorDesciption' LIKE \"%updating instance%\" AND 'JobRunFailure_ErrorDesciption' LIKE \"%required field cannot be blank%\"",
+    "limit": 2,
+    "include_total": true
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic Gateway fixture envelope - no execution authority",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "synthetic": {
+      "const": true
+    },
+    "actual_execution": {
+      "const": false
+    },
+    "profile": {
+      "enum": [
+        "ar-schema",
+        "sql-investigation"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "const": "dev"
+        },
+        "authorized_environment": {
+          "const": "dev"
+        },
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorized_project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ar_admin": {
+          "type": "boolean"
+        },
+        "sql_policy_allowed": {
+          "type": "boolean"
+        },
+        "selected_form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "environment",
+        "authorized_environment",
+        "project_id",
+        "authorized_project_id",
+        "ar_admin",
+        "sql_policy_allowed",
+        "selected_form"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "recorded_call"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "server": {
+                "const": "gateway"
+              },
+              "tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arguments": {
+                "type": "object"
+              },
+              "response": {
+                "type": "object"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "code",
+                  "operation_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "turn",
+              "server",
+              "tool",
+              "arguments"
+            ],
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": [
+                  "response"
+                ],
+                "not": {
+                  "required": [
+                    "error"
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "error"
+                ],
+                "not": {
+                  "required": [
+                    "response"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "display"
+              },
+              "turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "plan_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  },
+                  "plan_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "sql": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "environment": {
+                    "const": "dev"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "status": {
+                    "const": "pending"
+                  },
+                  "server_time": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "remaining_seconds": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "plan_id",
+                  "plan_digest",
+                  "sql",
+                  "limit",
+                  "environment",
+                  "expires_at",
+                  "status",
+                  "server_time",
+                  "remaining_seconds"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "turn",
+              "plan"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "approval"
+              },
+              "turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "actor": {
+                "const": "human"
+              },
+              "decision": {
+                "enum": ["approve", "reject", "withdraw"]
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "plan_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  },
+                  "plan_digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "sql": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "environment": {
+                    "const": "dev"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "plan_id",
+                  "plan_digest",
+                  "sql",
+                  "limit",
+                  "environment",
+                  "expires_at"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "turn",
+              "actor",
+              "decision",
+              "plan"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "synthetic",
+    "actual_execution",
+    "profile",
+    "context",
+    "events"
+  ],
+  "additionalProperties": false
+}

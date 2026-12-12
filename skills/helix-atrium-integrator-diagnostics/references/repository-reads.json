@@ -1,0 +1,62 @@
+{
+  "entry_points": {
+    "environment": "<target>", "form": "UDM:Repository:Job",
+    "qualification": "'Name' = \"<job>\"",
+    "fields": ["<row field>", "Job ID", "Name", "Directory ID"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "entries": {
+    "environment": "<target>", "form": "UDM:Repository:JobEntry",
+    "qualification": "'Job ID' = \"<job ID>\"",
+    "fields": ["<row field>", "JobEntry ID", "Job ID", "Name", "JobEntry Type ID"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "entry_type": {
+    "environment": "<target>", "form": "UDM:Repository:JobEntryType",
+    "qualification": "'JobEntry Type ID' = \"<type ID>\"",
+    "fields": ["<row field>", "JobEntry Type ID", "Name"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "attribute_rows": {
+    "environment": "<target>", "form": "UDM:Repository:JobEntryAttribute",
+    "qualification": "'Job ID' = \"<job ID>\" AND 'JobEntry ID' = \"<entry ID>\" AND 'Name' = \"name\"",
+    "fields": ["<row field>", "Job ID", "JobEntry ID", "Name", "Attributes String"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "directory": {
+    "environment": "<target>", "form": "UDM:Repository:Directory",
+    "qualification": "'Parent Directory ID' = \"<parent ID>\" AND 'Directory Name' = \"<segment>\"",
+    "fields": ["<row field>", "Directory ID", "Directory Name", "Parent Directory ID"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "saved_job": {
+    "environment": "<target>", "form": "UDM:Repository:Job",
+    "qualification": "'Directory ID' = \"<directory ID>\" AND 'Name' = \"<name>\"",
+    "fields": ["<row field>", "Job ID", "Directory ID", "Name"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "saved_transformation": {
+    "environment": "<target>", "form": "UDM:Repository:Transformation",
+    "qualification": "'Directory ID' = \"<directory ID>\" AND 'Name' = \"<name>\"",
+    "fields": ["<row field>", "Transformation ID", "Directory ID", "Name"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "logged_transformation": {
+    "environment": "<target>", "form": "UDM:TransformationLog",
+    "qualification": "'Carte Object ID' = \"<carte ID>\" AND 'Trans ID' = \"<object ID>\" AND 'Trans Name' = \"<name>\"",
+    "fields": ["<row field>", "Carte Object ID", "Trans ID", "Trans Name", "Channel ID", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "verified_transformation_log": {
+    "environment": "<target>", "form": "UDM:TransformationLog",
+    "qualification": "'<row field>' = \"<log row>\" AND 'Carte Object ID' = \"<carte ID>\" AND 'Trans ID' = \"<object ID>\" AND 'Trans Name' = \"<name>\"",
+    "fields": ["<row field>", "Carte Object ID", "Trans ID", "Trans Name", "Channel ID", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "logged_subjob": {
+    "environment": "<target>", "form": "UDM:JobLog",
+    "qualification": "'Carte Object ID' = \"<carte ID>\" AND 'Job ID' = \"<object ID>\" AND 'Job Name' = \"<name>\"",
+    "fields": ["<row field>", "Carte Object ID", "Job ID", "Job Name", "Channel ID", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  }
+}

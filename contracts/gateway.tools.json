@@ -1,0 +1,1569 @@
+{
+  "capture": "static-source-signatures",
+  "scope": "Input annotation types/defaults only; server/service validators remain authoritative.",
+  "sources": [
+    {
+      "path": "src/helix_mcp/tools/registration.py",
+      "sha256": "f4740a470e97e7410de68bacaca6e204d80342a60d04317d566813b73d6b847b"
+    }
+  ],
+  "tools": {
+    "list_targets": {
+      "parameters": [
+        {
+          "name": "include_disabled",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_disabled": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListTargetsOutput",
+      "annotation_profile": "_CATALOG_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 122
+      }
+    },
+    "health_check": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "force_refresh",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "force_refresh": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "HealthCheckOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 145
+      }
+    },
+    "plan_sql_query": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "sql",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "sql": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment",
+          "sql"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "SqlQueryPlanOutput",
+      "annotation_profile": "_SQL_PLAN_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 176
+      }
+    },
+    "execute_sql_query": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "plan_digest",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "plan_digest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id",
+          "plan_digest"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ExecuteSqlQueryOutput",
+      "annotation_profile": "_SQL_EXECUTE_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 204
+      }
+    },
+    "get_sql_query_plan": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetSqlQueryPlanOutput",
+      "annotation_profile": "_WRITE_PLAN_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 230
+      }
+    },
+    "cancel_sql_query_plan": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "SqlQueryPlanOutput",
+      "annotation_profile": "_SQL_PLAN_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 253
+      }
+    },
+    "list_database_objects": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "schema",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "name_contains",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "annotation": "DatabaseObjectKind | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "include_system",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "partitioned_table",
+                  "view",
+                  "materialized_view",
+                  "foreign_table"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "include_system": {
+            "type": "boolean",
+            "default": false
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListDatabaseObjectsOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 277
+      }
+    },
+    "list_database_columns": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "schema",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "object_name",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "name_contains",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "schema": {
+            "type": "string"
+          },
+          "object_name": {
+            "type": "string"
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment",
+          "schema",
+          "object_name"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListDatabaseColumnsOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 311
+      }
+    },
+    "describe_database_object": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "schema",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "object_name",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "schema": {
+            "type": "string"
+          },
+          "object_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "schema",
+          "object_name"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "DescribeDatabaseObjectOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 343
+      }
+    },
+    "list_forms": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "name_contains",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListFormsOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 369
+      }
+    },
+    "list_form_fields": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "name_contains",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment",
+          "form"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListFormFieldsOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 397
+      }
+    },
+    "list_form_views": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "name_contains",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "name_contains": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment",
+          "form"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ListFormViewsOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 424
+      }
+    },
+    "get_form_view_definition": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "view_id",
+          "annotation": "int",
+          "required": true
+        },
+        {
+          "name": "field_ids",
+          "annotation": "tuple[int, ...] | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 25
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "view_id": {
+            "type": "integer"
+          },
+          "field_ids": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 25
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "view_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetFormViewDefinitionOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 455
+      }
+    },
+    "get_form_field_definition": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "field_id",
+          "annotation": "int",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "field_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetFormFieldDefinitionOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 489
+      }
+    },
+    "get_form_field_selection_values": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "field_id",
+          "annotation": "int",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "field_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetFormFieldSelectionValuesOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 517
+      }
+    },
+    "get_form_field_menu_metadata": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "field_id",
+          "annotation": "int",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "field_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetFormFieldMenuMetadataOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 545
+      }
+    },
+    "resolve_form_field_menu_values": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "field_id",
+          "annotation": "int",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "field_id": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "field_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ResolveFormFieldMenuValuesOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 574
+      }
+    },
+    "query_form": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "fields",
+          "annotation": "list[str]",
+          "required": true
+        },
+        {
+          "name": "qualification",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "sort",
+          "annotation": "list[FormSort] | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "offset",
+          "annotation": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "required": false,
+          "default": 100
+        },
+        {
+          "name": "include_total",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "qualification": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "direction": {
+                      "enum": [
+                        "asc",
+                        "desc"
+                      ],
+                      "default": "asc"
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "offset": {
+            "type": "integer",
+            "default": 0
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100
+          },
+          "include_total": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "QueryFormOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 603
+      }
+    },
+    "get_entry": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "entry_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "fields",
+          "annotation": "list[str]",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "entry_id": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "entry_id",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetEntryOutput",
+      "annotation_profile": "_HELIX_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 640
+      }
+    },
+    "plan_create_entry": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "values",
+          "annotation": "dict[str, JsonScalar]",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "values",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "WritePlanOutput",
+      "annotation_profile": "_WRITE_PLAN_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 669
+      }
+    },
+    "apply_create_entry": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "plan_digest",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "plan_digest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id",
+          "plan_digest"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ApplyWriteOutput",
+      "annotation_profile": "_WRITE_APPLY_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 697
+      }
+    },
+    "plan_update_entry": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "form",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "entry_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "values",
+          "annotation": "dict[str, JsonScalar]",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "form": {
+            "type": "string"
+          },
+          "entry_id": {
+            "type": "string"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "form",
+          "entry_id",
+          "values",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "WritePlanOutput",
+      "annotation_profile": "_WRITE_PLAN_EXTERNAL_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 722
+      }
+    },
+    "apply_update_entry": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "plan_digest",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "plan_digest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id",
+          "plan_digest"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "ApplyWriteOutput",
+      "annotation_profile": "_WRITE_APPLY_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 752
+      }
+    },
+    "get_write_plan": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "GetWritePlanOutput",
+      "annotation_profile": "_WRITE_PLAN_READ_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 777
+      }
+    },
+    "cancel_write_plan": {
+      "parameters": [
+        {
+          "name": "environment",
+          "annotation": "Environment",
+          "required": true
+        },
+        {
+          "name": "plan_id",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ]
+          },
+          "plan_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "plan_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "WritePlanOutput",
+      "annotation_profile": "_WRITE_PLAN_ANNOTATIONS",
+      "source": {
+        "path": "src/helix_mcp/tools/registration.py",
+        "line": 801
+      }
+    }
+  }
+}

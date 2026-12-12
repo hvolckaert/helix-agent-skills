@@ -1,0 +1,663 @@
+{
+  "server": "gateway",
+  "commit": "7d46302532603ce1a23a8d1e0d351818491aa0ae",
+  "capture": "Pydantic output models exported from the pinned source without starting a server.",
+  "model_by_tool": {
+    "plan_create_entry": "WritePlanResult",
+    "plan_update_entry": "WritePlanResult",
+    "get_write_plan": "GetWritePlanOutput",
+    "apply_create_entry": "ApplyWriteResult",
+    "apply_update_entry": "ApplyWriteResult",
+    "cancel_write_plan": "WritePlanResult"
+  },
+  "$defs": {
+    "ApplyWriteResult": {
+      "additionalProperties": false,
+      "description": "Terminal result without request payloads or endpoint details.",
+      "properties": {
+        "plan_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/$defs/WriteOperation"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "form": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Form",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/WritePlanStatus",
+          "default": "applied"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "reused_result": {
+          "default": false,
+          "title": "Reused Result",
+          "type": "boolean"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WriteVerification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "plan_id",
+        "operation",
+        "environment",
+        "form"
+      ],
+      "title": "ApplyWriteResult",
+      "type": "object"
+    },
+    "CacheRead": {
+      "additionalProperties": false,
+      "description": "A consulted cache, including its original acquisition timestamp.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "form_catalog",
+            "field_catalog",
+            "health"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "read_at": {
+          "format": "date-time",
+          "title": "Read At",
+          "type": "string"
+        },
+        "cached": {
+          "title": "Cached",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "read_at",
+        "cached"
+      ],
+      "title": "CacheRead",
+      "type": "object"
+    },
+    "Environment": {
+      "description": "Supported deployment environments.",
+      "enum": [
+        "dev",
+        "qa",
+        "prod"
+      ],
+      "title": "Environment",
+      "type": "string"
+    },
+    "GetWritePlanOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/ReadProvenance"
+        },
+        "plan_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Digest",
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/$defs/WriteOperation"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "form": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Form",
+          "type": "string"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "current_values": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Values"
+        },
+        "proposed_values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Proposed Values",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/WritePlanStatus"
+        }
+      },
+      "required": [
+        "provenance",
+        "plan_id",
+        "plan_digest",
+        "operation",
+        "environment",
+        "form",
+        "proposed_values",
+        "reason",
+        "expires_at",
+        "status"
+      ],
+      "title": "GetWritePlanOutput",
+      "type": "object"
+    },
+    "ReadProvenance": {
+      "additionalProperties": false,
+      "description": "Gateway observations, not source modification times or signatures.",
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "environment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Environment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/ReadSource"
+        },
+        "read_at": {
+          "format": "date-time",
+          "title": "Read At",
+          "type": "string"
+        },
+        "data_read_at": {
+          "format": "date-time",
+          "title": "Data Read At",
+          "type": "string"
+        },
+        "cached": {
+          "title": "Cached",
+          "type": "boolean"
+        },
+        "cache_reads": {
+          "items": {
+            "$ref": "#/$defs/CacheRead"
+          },
+          "title": "Cache Reads",
+          "type": "array"
+        },
+        "policy_versions": {
+          "additionalProperties": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Environment"
+          },
+          "title": "Policy Versions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "environment",
+        "source",
+        "read_at",
+        "data_read_at",
+        "cached",
+        "cache_reads",
+        "policy_versions"
+      ],
+      "title": "ReadProvenance",
+      "type": "object"
+    },
+    "ReadSource": {
+      "additionalProperties": false,
+      "description": "Only identifiers already authorized and present in the result.",
+      "properties": {
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "backend": {
+          "enum": [
+            "arapi",
+            "gateway",
+            "health"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "form": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Form"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "field_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Id"
+        },
+        "view_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Id"
+        },
+        "schema_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Name"
+        },
+        "object_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Name"
+        },
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Id"
+        },
+        "plan_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Digest"
+        }
+      },
+      "required": [
+        "operation",
+        "backend"
+      ],
+      "title": "ReadSource",
+      "type": "object"
+    },
+    "WriteOperation": {
+      "enum": [
+        "create",
+        "update"
+      ],
+      "title": "WriteOperation",
+      "type": "string"
+    },
+    "WritePlanResult": {
+      "additionalProperties": false,
+      "description": "Reviewable plan whose repr never includes business values.",
+      "properties": {
+        "plan_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "plan_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Digest",
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/$defs/WriteOperation"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "form": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Form",
+          "type": "string"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "current_values": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Values"
+        },
+        "proposed_values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "title": "Proposed Values",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/WritePlanStatus"
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_digest",
+        "operation",
+        "environment",
+        "form",
+        "proposed_values",
+        "reason",
+        "expires_at",
+        "status"
+      ],
+      "title": "WritePlanResult",
+      "type": "object"
+    },
+    "WritePlanStatus": {
+      "enum": [
+        "pending",
+        "applying",
+        "applied",
+        "cancelled",
+        "failed",
+        "outcome_unknown"
+      ],
+      "title": "WritePlanStatus",
+      "type": "string"
+    },
+    "WriteVerification": {
+      "additionalProperties": false,
+      "description": "Bounded comparison metadata; never retains original or observed values.",
+      "properties": {
+        "status": {
+          "enum": [
+            "matched",
+            "different",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "read_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Read At"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReadProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "matched_fields": {
+          "default": [],
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Matched Fields",
+          "type": "array"
+        },
+        "differing_fields": {
+          "default": [],
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Differing Fields",
+          "type": "array"
+        },
+        "unverified_fields": {
+          "default": [],
+          "items": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Unverified Fields",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "read_failed",
+                "unsupported_or_unavailable_values",
+                "entry_id_unavailable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "WriteVerification",
+      "type": "object"
+    }
+  }
+}

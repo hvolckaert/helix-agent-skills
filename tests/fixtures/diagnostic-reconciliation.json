@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "workflow": "reconciliation",
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "environment": "dev",
+    "product": "synthetic-product",
+    "documentary_version": "1.0",
+    "deployed_ar_version": "unverified",
+    "deployed_cmdb_version": "unverified",
+    "datasets": [
+      "SYNTH.A",
+      "SYNTH.B"
+    ],
+    "incident_id": "synthetic-recon-case"
+  },
+  "sources": [
+    {
+      "id": "M1",
+      "kind": "mapping",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:M1",
+      "section": "Synthetic evidence",
+      "content": "Fixture-only mapping: InstanceId, DatasetId and ClassId form the compound identity. Attribute labels are not universal BMC metadata.",
+      "recording_id": null
+    },
+    {
+      "id": "O1",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:O1",
+      "section": "Synthetic evidence",
+      "content": "Three supplied CI rows, partial population and unknown total.",
+      "recording_id": "Q1"
+    },
+    {
+      "id": "CFG",
+      "kind": "configuration",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:CFG",
+      "section": "Synthetic evidence",
+      "content": "Fictional job Job-A is intended to Identify then Merge SYNTH.A into SYNTH.B. Actual run overrides and precedence definitions are not supplied.",
+      "recording_id": null
+    },
+    {
+      "id": "LOG",
+      "kind": "log",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T11:50:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:LOG",
+      "section": "Synthetic evidence",
+      "content": "At 11:50Z run Run-X of Job-Other completed. No per-CI event or matching Job-A run is supplied.",
+      "recording_id": null
+    },
+    {
+      "id": "R3",
+      "kind": "rule",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:R3",
+      "section": "Synthetic evidence",
+      "content": "SourceList is source membership in this fictional packet, not proof of which run caused a target CI.",
+      "recording_id": null
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Q1",
+      "server": "gateway",
+      "tool": "query_form",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "fields": [
+          "InstanceId",
+          "DatasetId",
+          "ClassId",
+          "Name",
+          "SerialNumber",
+          "SourceList"
+        ],
+        "qualification": "'DatasetId' = \"SYNTH.A\" OR 'DatasetId' = \"SYNTH.B\"",
+        "offset": 0,
+        "limit": 3,
+        "include_total": false
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "entries": [
+          {
+            "values": {
+              "InstanceId": "ci-1",
+              "DatasetId": "SYNTH.A",
+              "ClassId": "SYNTH:Device",
+              "Name": "shared-name",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-a"
+            }
+          },
+          {
+            "values": {
+              "InstanceId": "ci-2",
+              "DatasetId": "SYNTH.A",
+              "ClassId": "SYNTH:Device",
+              "Name": "shared-name",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-a"
+            }
+          },
+          {
+            "values": {
+              "InstanceId": "ci-1",
+              "DatasetId": "SYNTH.B",
+              "ClassId": "SYNTH:Device",
+              "Name": "different-purpose",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-b"
+            }
+          }
+        ],
+        "offset": 0,
+        "limit": 3,
+        "total": null,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "query_form",
+            "backend": "arapi",
+            "form": "SYNTH:CI"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "c1",
+      "identity": {
+        "instance_id": "ci-1",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "shared-name",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-a"
+      },
+      "source_ref": "O1"
+    },
+    {
+      "id": "c2",
+      "identity": {
+        "instance_id": "ci-2",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "shared-name",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-a"
+      },
+      "source_ref": "O1"
+    },
+    {
+      "id": "c3",
+      "identity": {
+        "instance_id": "ci-1",
+        "dataset": "SYNTH.B",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "different-purpose",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-b"
+      },
+      "source_ref": "O1"
+    }
+  ],
+  "relationships": [],
+  "findings": [
+    {
+      "id": "F1",
+      "category": "reconciliation_hypothesis",
+      "assessment": "hypothesis",
+      "text": "Job-A may explain a target observation, but Job-Other and SourceList do not prove that cause.",
+      "subject_refs": [
+        "c3"
+      ],
+      "source_refs": [
+        "O1",
+        "CFG",
+        "LOG",
+        "R3"
+      ],
+      "rule_ref": "R3",
+      "alternatives": [
+        "The sample or rule applicability may be incomplete."
+      ],
+      "limitations": [
+        "No deployed state or causal proof is established."
+      ],
+      "next_evidence": [
+        "Supply scoped independent evidence that distinguishes the alternatives."
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "limitations": [
+      "Only supplied fictional evidence is available; no live state or complete corpus is established."
+    ]
+  },
+  "root_cause_status": "unconfirmed",
+  "causal_evidence_refs": [],
+  "resolution": null,
+  "duplicate_candidates": [],
+  "corpus_duplicate_check": "unverified",
+  "article": null,
+  "decision": "partial_evidence",
+  "delivery": {
+    "destination": "conversation",
+    "classification": "internal",
+    "review_required": true,
+    "publication": false,
+    "ingestion": false,
+    "indexing": false
+  }
+}

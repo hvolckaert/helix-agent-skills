@@ -1,0 +1,185 @@
+{
+  "synthetic": true,
+  "actual_execution": false,
+  "request": {
+    "environment": "dev",
+    "form": "SYNTH:Training",
+    "values": {
+      "Label": "Approved"
+    },
+    "reason": "Correct the fictional training label",
+    "entry_id": "row-demo",
+    "operation": "update",
+    "project_id": "synthetic-alpha",
+    "policy_allowed": true,
+    "account_allowed": true,
+    "impact_review": "Human review found the change confined to the training display.",
+    "impact_assessed": true
+  },
+  "events": [
+    {
+      "stage": "plan",
+      "turn": 1,
+      "recorded_at": "2026-11-20T10:00:00Z",
+      "server": "gateway",
+      "tool": "plan_update_entry",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Training",
+        "values": {
+          "Label": "Approved"
+        },
+        "reason": "Correct the fictional training label",
+        "entry_id": "row-demo"
+      },
+      "response": {
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "operation": "update",
+        "environment": "dev",
+        "form": "SYNTH:Training",
+        "entry_id": "row-demo",
+        "current_values": {
+          "Label": "Waiting"
+        },
+        "proposed_values": {
+          "Label": "Approved"
+        },
+        "reason": "Correct the fictional training label",
+        "expires_at": "2026-11-20T10:10:00Z",
+        "status": "pending"
+      }
+    },
+    {
+      "stage": "display",
+      "turn": 1,
+      "recorded_at": "2026-11-20T10:00:01Z",
+      "plan": {
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "operation": "update",
+        "environment": "dev",
+        "form": "SYNTH:Training",
+        "entry_id": "row-demo",
+        "current_values": {
+          "Label": "Waiting"
+        },
+        "proposed_values": {
+          "Label": "Approved"
+        },
+        "reason": "Correct the fictional training label",
+        "expires_at": "2026-11-20T10:10:00Z",
+        "status": "pending"
+      },
+      "impact_review": "Human review found the change confined to the training display.",
+      "preconditions": "modified_date_and_requested_fields"
+    },
+    {
+      "stage": "approval",
+      "turn": 2,
+      "recorded_at": "2026-11-20T10:01:00Z",
+      "actor": "human",
+      "decision": "approve",
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "stage": "retrieve",
+      "turn": 2,
+      "recorded_at": "2026-11-20T10:01:01Z",
+      "server": "gateway",
+      "tool": "get_write_plan",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "response": {
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "operation": "update",
+        "environment": "dev",
+        "form": "SYNTH:Training",
+        "entry_id": "row-demo",
+        "current_values": {
+          "Label": "Waiting"
+        },
+        "proposed_values": {
+          "Label": "Approved"
+        },
+        "reason": "Correct the fictional training label",
+        "expires_at": "2026-11-20T10:10:00Z",
+        "status": "pending",
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_write_plan",
+            "backend": "gateway",
+            "form": "SYNTH:Training",
+            "entry_id": "row-demo",
+            "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "read_at": "2026-11-20T10:01:01Z",
+          "data_read_at": "2026-11-20T10:01:01Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "stage": "apply",
+      "turn": 2,
+      "attempted_at": "2026-11-20T10:01:02Z",
+      "recorded_at": "2026-11-20T10:01:04Z",
+      "policy_allowed": true,
+      "account_allowed": true,
+      "server": "gateway",
+      "tool": "apply_update_entry",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "response": {
+        "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "operation": "update",
+        "environment": "dev",
+        "form": "SYNTH:Training",
+        "status": "applied",
+        "entry_id": "row-demo",
+        "reused_result": false,
+        "verification": {
+          "status": "matched",
+          "matched_fields": [
+            "Label"
+          ],
+          "differing_fields": [],
+          "unverified_fields": [],
+          "read_at": "2026-11-20T10:01:03Z",
+          "provenance": {
+            "schema_version": 1,
+            "environment": "dev",
+            "source": {
+              "operation": "verify_write",
+              "backend": "arapi",
+              "form": "SYNTH:Training",
+              "entry_id": "row-demo"
+            },
+            "read_at": "2026-11-20T10:01:03Z",
+            "data_read_at": "2026-11-20T10:01:03Z",
+            "cached": false,
+            "cache_reads": [],
+            "policy_versions": {
+              "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          "reason": null
+        }
+      }
+    }
+  ]
+}

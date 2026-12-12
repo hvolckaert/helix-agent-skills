@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge article - reviewed draft semantics, Phase 3",
+  "$comment": "Skill-owned draft metadata, never editorial approval or indexing authority.",
+  "type": "object",
+  "properties": {
+    "article_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "classification": {
+      "enum": [
+        "internal",
+        "public_synthetic"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reviewer": {
+      "const": "pending"
+    },
+    "review_required": {
+      "const": true
+    },
+    "redaction_status": {
+      "enum": [
+        "pending_review",
+        "synthetic_verified"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "root_cause_status": {
+      "enum": [
+        "confirmed",
+        "unconfirmed"
+      ]
+    },
+    "resolution_verified": {
+      "type": "boolean"
+    },
+    "indexing_status": {
+      "enum": [
+        "not_requested",
+        "unverified"
+      ]
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generation_time_status": {
+      "enum": [
+        "recorded",
+        "unavailable"
+      ]
+    }
+  },
+  "required": [
+    "article_id",
+    "project_id",
+    "status",
+    "classification",
+    "product",
+    "affected_versions",
+    "generated_at",
+    "reviewer",
+    "review_required",
+    "redaction_status",
+    "source_refs",
+    "root_cause_status",
+    "resolution_verified",
+    "indexing_status",
+    "unknowns"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "generated_at": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "generation_time_status"
+        ],
+        "properties": {
+          "generation_time_status": {
+            "const": "unavailable"
+          },
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "generation_time_status": {
+            "const": "recorded"
+          }
+        }
+      }
+    }
+  ]
+}

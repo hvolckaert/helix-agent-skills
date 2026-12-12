@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "profile": "ar-schema",
+  "context": {
+    "environment": "dev",
+    "authorized_environment": "dev",
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "ar_admin": false,
+    "sql_policy_allowed": false,
+    "selected_form": "SYNTH:Device"
+  },
+  "events": [
+    {
+      "kind": "recorded_call",
+      "id": "F1",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_forms",
+      "arguments": {
+        "environment": "dev",
+        "name_contains": "SYNTH:",
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "forms": [
+          {
+            "name": "SYNTH:Device"
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": 1,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_forms",
+            "backend": "arapi"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F2",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_form_fields",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "fields": [
+          {
+            "id": 7,
+            "name": "Status",
+            "datatype": "ENUM"
+          },
+          {
+            "id": 1001,
+            "name": "Status",
+            "datatype": "CHAR"
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": 3,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_form_fields",
+            "backend": "arapi",
+            "form": "SYNTH:Device"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F3",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "get_form_field_definition",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field_id": 1001
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field": {
+          "id": 1001,
+          "name": "Status",
+          "datatype": "CHAR",
+          "field_type": {
+            "code": 1,
+            "name": null
+          },
+          "option": {
+            "code": 1,
+            "name": null
+          },
+          "create_mode": {
+            "code": 1,
+            "name": null
+          },
+          "set_field_options": 0,
+          "audit_option": 0,
+          "default_value": {
+            "status": "redacted",
+            "datatype": "CHAR",
+            "value": null
+          },
+          "limits": {
+            "status": "partial",
+            "properties": {
+              "max_length": {
+                "status": "present",
+                "datatype": "INTEGER",
+                "value": 30
+              }
+            }
+          },
+          "permissions": [
+            {
+              "group_id": 42,
+              "permission": {
+                "code": 1,
+                "name": null
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_form_field_definition",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "field_id": 1001
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F4",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "get_form_field_selection_values",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field_id": 7
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field": {
+          "id": 7,
+          "name": "Status",
+          "datatype": "ENUM",
+          "selection_style": "custom",
+          "values": [
+            {
+              "number": 10,
+              "label": "Active"
+            },
+            {
+              "number": 90,
+              "label": "Retired"
+            }
+          ]
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_form_field_selection_values",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "field_id": 7
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F5",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "get_form_field_menu_metadata",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field_id": 1001
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field": {
+          "id": 1001,
+          "name": "Status",
+          "datatype": "CHAR",
+          "has_menu": true,
+          "menu_name": "SYNTH:Menu",
+          "menu_style": "overwrite"
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_form_field_menu_metadata",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "field_id": 1001
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F6",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "resolve_form_field_menu_values",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field_id": 1001,
+        "limit": 1
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field": {
+          "id": 1001,
+          "name": "Status",
+          "datatype": "CHAR",
+          "has_menu": true,
+          "menu_name": "SYNTH:Menu",
+          "menu_style": "overwrite",
+          "menu_type": "query",
+          "values": [
+            {
+              "label": "Retired",
+              "value": "retired",
+              "path": [
+                "Lifecycle"
+              ]
+            }
+          ],
+          "limit": 1,
+          "truncated": true
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "resolve_form_field_menu_values",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "field_id": 1001
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F7",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_form_views",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "views": [
+          {
+            "id": 10,
+            "name": "Synthetic view",
+            "locale": "en",
+            "view_type": {
+              "code": 1,
+              "name": null
+            }
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": 1,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_form_views",
+            "backend": "arapi",
+            "form": "SYNTH:Device"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F8",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "get_form_view_definition",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "view_id": 10,
+        "field_ids": [
+          7,
+          1001
+        ],
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "view": {
+          "id": 10,
+          "name": "Synthetic view",
+          "locale": "en",
+          "view_type": {
+            "code": 1,
+            "name": null
+          },
+          "properties": [],
+          "fields": [
+            {
+              "id": 7,
+              "name": "Status",
+              "datatype": "ENUM",
+              "present_in_view": true,
+              "shared_properties": [],
+              "view_properties": []
+            },
+            {
+              "id": 1001,
+              "name": "Status",
+              "datatype": "CHAR",
+              "present_in_view": false,
+              "shared_properties": [],
+              "view_properties": []
+            }
+          ]
+        },
+        "offset": 0,
+        "limit": 2,
+        "total": 2,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_form_view_definition",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "view_id": 10
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "F9",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_database_objects",
+      "arguments": {
+        "environment": "dev",
+        "schema": "public",
+        "name_contains": "synthetic",
+        "include_system": false,
+        "offset": 0,
+        "limit": 2
+      },
+      "error": {
+        "code": "ARAPI_ADMIN_REQUIRED",
+        "operation_id": "synthetic-admin-denial"
+      }
+    }
+  ]
+}

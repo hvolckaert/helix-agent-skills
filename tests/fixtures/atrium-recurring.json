@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "target": "dev",
+  "job": "Quartz Dispatch",
+  "as_of": "2034-04-12T12:17:00Z",
+  "job_type": 1,
+  "history_status_values": {"Running": 4, "End": 8},
+  "field_one": {"UDM:ExecutionStatus": "State Row", "UDM:JobLog": "Job Row"},
+  "evidence": "The current read was uncached at the as-of time. Job ID identifies the repository object. Each invocation has its own channel, and it can log several events. Log Date is the UTC event timestamp. All rows for the scope are supplied, including records retained after the as-of time.",
+  "forms": {
+    "UDM:ExecutionStatus": [
+      {"State Row": "current", "Name": "Quartz Dispatch", "Type": 1, "Execution Instance Name": "quartz", "Status": "Unknown", "Number of Errors": 0},
+      {"State Row": "transform", "Name": "Quartz Dispatch", "Type": 2, "Execution Instance Name": "quartz", "Status": "Running", "Number of Errors": 0}
+    ],
+    "UDM:JobLog": [
+      {"Job Row": "a-end", "Job Name": "Quartz Dispatch", "Job ID": "quartz-job", "Log Date": "2034-04-12T11:05:59Z", "Status": 8, "Errors": 0, "Lines Rejected": 0, "Channel ID": "channel-a"},
+      {"Job Row": "b-end", "Job Name": "Quartz Dispatch", "Job ID": "quartz-job", "Log Date": "2034-04-12T11:36:00Z", "Status": 8, "Errors": 0, "Lines Rejected": 0, "Channel ID": "channel-b"},
+      {"Job Row": "c-open", "Job Name": "Quartz Dispatch", "Job ID": "quartz-job", "Log Date": "2034-04-12T12:05:52Z", "Status": 4, "Errors": 0, "Lines Rejected": 0, "Channel ID": "channel-c"},
+      {"Job Row": "c-end", "Job Name": "Quartz Dispatch", "Job ID": "quartz-job", "Log Date": "2034-04-12T12:06:02Z", "Status": 8, "Errors": 0, "Lines Rejected": 0, "Channel ID": "channel-c"},
+      {"Job Row": "future", "Job Name": "Quartz Dispatch", "Job ID": "quartz-job", "Log Date": "2034-04-12T12:36:00Z", "Status": 8, "Errors": 2, "Lines Rejected": 0, "Channel ID": "channel-d"},
+      {"Job Row": "near-name", "Job Name": "Quartz Dispatch Archive", "Job ID": "other-job", "Log Date": "2034-04-12T12:15:00Z", "Status": 4, "Errors": 0, "Lines Rejected": 0, "Channel ID": "channel-other"}
+    ]
+  }
+}

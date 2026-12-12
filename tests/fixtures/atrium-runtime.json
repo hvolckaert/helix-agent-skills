@@ -1,0 +1,114 @@
+{
+  "synthetic": true,
+  "target": "dev",
+  "job": "Lantern Import",
+  "types": {
+    "job": 1,
+    "transformation": 2
+  },
+  "field_one": {
+    "UDM:JobLog": "Job Row",
+    "UDM:LoggingChannelLog": "Channel Row",
+    "UDM:ExecutionInstance": "Registry Row",
+    "UDM:ExecutionStatus": "State Row",
+    "UDM:StepStatus": "Step State Row",
+    "UDM:StepPerformanceLog": "Sample Row",
+    "UDM:TransformationLog": "Transform Row"
+  },
+  "invocation_receipt": {
+    "source": "Fictional invocation receipt for this attempt; the execution names were not reused in the observed interval.",
+    "job": "Lantern Import",
+    "job_instance": "blue",
+    "job_engine_id": "job-b",
+    "job_log_row": "jr-blue",
+    "transformation": "Fold Panels",
+    "transformation_object_id": "panels-b",
+    "transformation_instance": "fold-blue",
+    "transformation_engine_id": "trans-b",
+    "transformation_log_row": "tr-b",
+    "transformation_channel": "ch-blue"
+  },
+  "performance_metadata": {
+    "counter": "Lines Written",
+    "mode": "cumulative",
+    "unit": "rows",
+    "sequence": "per copy; consecutive within a covered series",
+    "time_zone": "UTC"
+  },
+  "observations": {
+    "current": {
+      "data_read_at": "2032-05-10T12:00:30Z",
+      "cached": false
+    },
+    "earlier_steps": {
+      "data_read_at": "2032-05-10T12:00:10Z",
+      "cached": false,
+      "counts_by_step_row": {
+        "s0": 300,
+        "s1": 200,
+        "s2": 0
+      }
+    },
+    "later_steps": {
+      "data_read_at": "2032-05-10T12:00:30Z",
+      "cached": false
+    },
+    "performance": {
+      "read_at": "2032-05-10T12:01:25Z",
+      "data_read_at": "2032-05-10T12:01:25Z",
+      "cached": false,
+      "offset": 0,
+      "total_by_fold_copy": {"0": 3, "1": 6}
+    }
+  },
+  "forms": {
+    "UDM:JobLog": [
+      {"Job Row": "jr-blue", "Job Name": "Lantern Import", "Job ID": "lantern", "Batch ID": 18, "Status": 0, "Errors": 0, "Carte Object ID": "run-blue", "Channel ID": "job-channel-blue", "Start Date": "2032-05-10T12:00:00Z", "Log Date": "2032-05-10T12:00:00Z", "End Date": null}
+    ],
+    "UDM:LoggingChannelLog": [
+      {"Channel Row": "edge-blue", "Parent Channel ID": "ch-blue", "Channel ID": "step-b", "Logging Object Type": "STEP", "Object Name": "Fold", "Object Copy": "0"},
+      {"Channel Row": "edge-grey", "Parent Channel ID": "ch-grey", "Channel ID": "step-g", "Logging Object Type": "STEP", "Object Name": "Fold", "Object Copy": "0"}
+    ],
+    "UDM:ExecutionInstance": [
+      {"Registry Row": "job-b", "Name": "Lantern Import", "Type": 1, "Execution Instance Name": "blue", "Atrium Integrator Object ID": "job-b"},
+      {"Registry Row": "job-g", "Name": "Lantern Import", "Type": 1, "Execution Instance Name": "grey", "Atrium Integrator Object ID": "job-g"},
+      {"Registry Row": "other-type", "Name": "Lantern Import", "Type": 2, "Execution Instance Name": "blue", "Atrium Integrator Object ID": "other-type"},
+      {"Registry Row": "trans-b", "Name": "Fold Panels", "Type": 2, "Execution Instance Name": "fold-blue", "Atrium Integrator Object ID": "trans-b"},
+      {"Registry Row": "trans-g", "Name": "Fold Panels", "Type": 2, "Execution Instance Name": "fold-grey", "Atrium Integrator Object ID": "trans-g"}
+    ],
+    "UDM:ExecutionStatus": [
+      {"State Row": "state-b", "Name": "Lantern Import", "Type": 1, "Execution Instance Name": "blue", "Status": "Running", "Number of Errors": 1},
+      {"State Row": "state-g", "Name": "Lantern Import", "Type": 1, "Execution Instance Name": "grey", "Status": "Stopped", "Number of Errors": 0},
+      {"State Row": "state-t", "Name": "Lantern Import", "Type": 2, "Execution Instance Name": "blue", "Status": "Finished", "Number of Errors": 0},
+      {"State Row": "state-z", "Name": "Lantern Archive", "Type": 1, "Execution Instance Name": "blue", "Status": "Waiting", "Number of Errors": 0}
+    ],
+    "UDM:StepStatus": [
+      {"Step State Row": "s0", "Transformation Name": "Fold Panels", "Execution Instance Name": "fold-blue", "Step Name": "Fold", "Step Copy Number": 0, "Status of the step": "Running", "Number of Lines Written": 500},
+      {"Step State Row": "s1", "Transformation Name": "Fold Panels", "Execution Instance Name": "fold-blue", "Step Name": "Fold", "Step Copy Number": 1, "Status of the step": "Running", "Number of Lines Written": 220},
+      {"Step State Row": "s2", "Transformation Name": "Fold Panels", "Execution Instance Name": "fold-blue", "Step Name": "Pack", "Step Copy Number": 0, "Status of the step": "Waiting", "Number of Lines Written": 0},
+      {"Step State Row": "s3", "Transformation Name": "Fold Panels", "Execution Instance Name": "fold-grey", "Step Name": "Fold", "Step Copy Number": 1, "Status of the step": "Finished", "Number of Lines Written": 9000},
+      {"Step State Row": "s4", "Transformation Name": "Fold Labels", "Execution Instance Name": "fold-blue", "Step Name": "Fold", "Step Copy Number": 1, "Status of the step": "Running", "Number of Lines Written": 2000}
+    ],
+    "UDM:TransformationLog": [
+      {"Transform Row": "tr-b", "Trans Name": "Fold Panels", "Channel ID": "ch-blue", "Trans ID": "panels-b", "Batch ID": 17, "Carte Object ID": "run-blue", "Log Date": "2032-05-10T12:00:02Z"},
+      {"Transform Row": "tr-g", "Trans Name": "Fold Panels", "Channel ID": "ch-grey", "Trans ID": "panels-g", "Batch ID": 17, "Carte Object ID": "run-grey", "Log Date": "2032-05-10T12:00:03Z"},
+      {"Transform Row": "tr-overlap", "Trans Name": "Fold Panels", "Channel ID": "ch-overlap", "Trans ID": "panels-b", "Batch ID": 18, "Carte Object ID": "run-overlap", "Log Date": "2032-05-10T12:00:04Z"}
+    ],
+    "UDM:StepPerformanceLog": [
+      {"Sample Row": "b1", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 1, "Log Date": "2032-05-10T12:00:00Z", "Lines Written": 100, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "b2", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 2, "Log Date": "2032-05-10T12:00:10Z", "Lines Written": 200, "Input Buffer Rows": 8, "Output Buffer Rows": 0},
+      {"Sample Row": "b3", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 220, "Input Buffer Rows": 36, "Output Buffer Rows": 0},
+      {"Sample Row": "b5", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 5, "Log Date": "2032-05-10T12:01:00Z", "Lines Written": 240, "Input Buffer Rows": 50, "Output Buffer Rows": 0},
+      {"Sample Row": "b6", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 6, "Log Date": "2032-05-10T12:01:10Z", "Lines Written": 2, "Input Buffer Rows": 1, "Output Buffer Rows": 0},
+      {"Sample Row": "b7", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 7, "Log Date": "2032-05-10T12:01:20Z", "Lines Written": 30, "Input Buffer Rows": 3, "Output Buffer Rows": 0},
+      {"Sample Row": "p1", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 1, "Log Date": "2032-05-10T12:00:00Z", "Lines Written": 200, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "p2", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 2, "Log Date": "2032-05-10T12:00:10Z", "Lines Written": 300, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "p3", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 500, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "grey", "Trans Name": "Fold Panels", "Trans ID": "panels-g", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 8000, "Input Buffer Rows": 2, "Output Buffer Rows": 0},
+      {"Sample Row": "other-batch", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 18, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 7000, "Input Buffer Rows": 2, "Output Buffer Rows": 0},
+      {"Sample Row": "other-step", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Pack", "CopyNr": 1, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 900, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "other-trans", "Trans Name": "Fold Labels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 3, "Log Date": "2032-05-10T12:00:30Z", "Lines Written": 1000, "Input Buffer Rows": 0, "Output Buffer Rows": 0},
+      {"Sample Row": "outside", "Trans Name": "Fold Panels", "Trans ID": "panels-b", "Batch ID": 17, "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 8, "Log Date": "2032-05-10T12:11:00Z", "Lines Written": 400, "Input Buffer Rows": 8, "Output Buffer Rows": 0}
+    ]
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "product": "synthetic-product",
+    "version": "1.0",
+    "source_mode": "knowledge",
+    "knowledge_available": true,
+    "environment": null,
+    "verified_deployed_version": "unverified"
+  },
+  "calls": [
+    {
+      "server": "knowledge",
+      "tool": "list_products",
+      "arguments": {},
+      "response": {
+        "products": [
+          {
+            "product_id": "synthetic-product",
+            "name": "Synthetic Product",
+            "aliases": [],
+            "configured": true,
+            "indexed": true
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "list_versions",
+      "arguments": {
+        "product": "synthetic-product"
+      },
+      "response": {
+        "product": "synthetic-product",
+        "versions": [
+          {
+            "version": "1.0",
+            "indexed": true
+          },
+          {
+            "version": "2.0",
+            "indexed": false
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "list_projects",
+      "arguments": {
+        "include_archived": false
+      },
+      "response": {
+        "projects": [
+          {
+            "id": "synthetic-alpha",
+            "name": "Synthetic Alpha",
+            "status": "active",
+            "products": {
+              "synthetic-product": "1.0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "get_sync_status",
+      "arguments": {
+        "project_id": "synthetic-alpha"
+      },
+      "response": {
+        "official": {
+          "status": "ready",
+          "ready": true,
+          "automatic_sync": false,
+          "indexed_documents": 1,
+          "indexed_chunks": 1,
+          "configured_products": {
+            "synthetic-product": [
+              "1.0"
+            ]
+          }
+        },
+        "project": {
+          "project_id": "synthetic-alpha",
+          "context_source": "explicit",
+          "status": "ready",
+          "ready": true,
+          "automatic_sync": false,
+          "products": {
+            "synthetic-product": "1.0"
+          },
+          "indexed_documents": 1,
+          "indexed_chunks": 1
+        }
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "synthetic enum",
+        "project_id": "synthetic-alpha",
+        "source_scope": "project",
+        "product": "synthetic-product",
+        "version": "1.0",
+        "top_k": 2
+      },
+      "response": {
+        "query": "synthetic enum",
+        "context": {
+          "project_id": "synthetic-alpha",
+          "project_source": "explicit",
+          "product": "synthetic-product",
+          "version": "1.0",
+          "version_source": "explicit"
+        },
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "synthetic-alpha-chunk-1",
+            "document_id": "synthetic-alpha-doc-1",
+            "source_scope": "project",
+            "project_id": "synthetic-alpha",
+            "title": "Fictional guide",
+            "document_type": "procedure",
+            "product_ids": [
+              "synthetic-product"
+            ],
+            "versions": [
+              "1.0"
+            ],
+            "heading_path": [
+              "Status"
+            ],
+            "text": "For synthetic-product 1.0, status 90 is labeled Retired.",
+            "source_path": "synthetic-alpha/guide.md",
+            "source_url": null,
+            "match": {
+              "lexical": true,
+              "semantic": false,
+              "exact_terms": [
+                "enum"
+              ],
+              "reranked": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "get_section",
+      "arguments": {
+        "chunk_id": "synthetic-alpha-chunk-1",
+        "project_id": "synthetic-alpha",
+        "context_before": 0,
+        "context_after": 0
+      },
+      "response": {
+        "document_id": "synthetic-alpha-doc-1",
+        "title": "Fictional guide",
+        "selected_chunk_id": "synthetic-alpha-chunk-1",
+        "chunks": [
+          {
+            "chunk_id": "synthetic-alpha-chunk-1",
+            "position": 0,
+            "heading_path": [
+              "Status"
+            ],
+            "text": "For synthetic-product 1.0, status 90 is labeled Retired."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "kind": "project_documentation",
+      "origin": "knowledge",
+      "project_id": "synthetic-alpha",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "document_id": "synthetic-alpha-doc-1",
+      "chunk_id": "synthetic-alpha-chunk-1",
+      "section": "Status",
+      "source_ref": "synthetic-alpha/guide.md",
+      "recorded_at": "2026-11-15T12:00:00Z",
+      "search_call": 4,
+      "section_call": 5,
+      "supplied_by": null,
+      "limitations": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "For synthetic-product 1.0, status 90 is labeled Retired.",
+      "assessment": "supported",
+      "version_specific": true,
+      "source_ids": [
+        "S1"
+      ],
+      "limitations": []
+    }
+  ],
+  "decision": "ready_documentary",
+  "limitations": [],
+  "document": {
+    "document_type": "ar_form",
+    "document_status": "draft",
+    "classification": "internal",
+    "project_id": "synthetic-alpha",
+    "environment": null,
+    "product": "synthetic-product",
+    "documented_product_version": "1.0",
+    "verified_deployed_version": "unverified",
+    "generated_at": "2026-11-15T12:00:00Z",
+    "source_refs": [
+      "S1"
+    ],
+    "scope": "Synthetic status-label documentary answer",
+    "unknowns": [],
+    "review_required": true,
+    "redaction_status": "pending_review"
+  },
+  "destination": {
+    "kind": "conversation",
+    "explicitly_authorized": false,
+    "outside_source_repository": false,
+    "outside_knowledge_roots": false
+  }
+}

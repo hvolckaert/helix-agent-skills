@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "workflow": "relationships",
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "environment": "dev",
+    "product": "synthetic-product",
+    "documentary_version": "1.0",
+    "deployed_ar_version": "unverified",
+    "deployed_cmdb_version": "unverified",
+    "datasets": [
+      "SYNTH.A",
+      "SYNTH.B"
+    ],
+    "incident_id": null
+  },
+  "sources": [
+    {
+      "id": "M1",
+      "kind": "mapping",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:M1",
+      "section": "Synthetic evidence",
+      "content": "Fixture-only mapping: InstanceId, DatasetId and ClassId form the compound identity. Attribute labels are not universal BMC metadata.",
+      "recording_id": null
+    },
+    {
+      "id": "O1",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:O1",
+      "section": "Synthetic evidence",
+      "content": "Three supplied CI rows, partial population and unknown total.",
+      "recording_id": "Q1"
+    },
+    {
+      "id": "R1",
+      "kind": "rule",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:R1",
+      "section": "Synthetic evidence",
+      "content": "Within this fictional class and dataset, exact nonblank serial/name matches are duplicate candidates only; cross-dataset copies may be intentional.",
+      "recording_id": null
+    },
+    {
+      "id": "R2",
+      "kind": "rule",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:R2",
+      "section": "Synthetic evidence",
+      "content": "For this fictional relationship class, Source is a dependent and Destination its provider. No universal parent/child or lifecycle rule is supplied.",
+      "recording_id": null
+    },
+    {
+      "id": "O2",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:O2",
+      "section": "Synthetic evidence",
+      "content": "One supplied relationship; no complete endpoint population.",
+      "recording_id": "Q2"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "Q1",
+      "server": "gateway",
+      "tool": "query_form",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "fields": [
+          "InstanceId",
+          "DatasetId",
+          "ClassId",
+          "Name",
+          "SerialNumber",
+          "SourceList"
+        ],
+        "qualification": "'DatasetId' = \"SYNTH.A\" OR 'DatasetId' = \"SYNTH.B\"",
+        "offset": 0,
+        "limit": 3,
+        "include_total": false
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "entries": [
+          {
+            "values": {
+              "InstanceId": "ci-1",
+              "DatasetId": "SYNTH.A",
+              "ClassId": "SYNTH:Device",
+              "Name": "shared-name",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-a"
+            }
+          },
+          {
+            "values": {
+              "InstanceId": "ci-2",
+              "DatasetId": "SYNTH.A",
+              "ClassId": "SYNTH:Device",
+              "Name": "shared-name",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-a"
+            }
+          },
+          {
+            "values": {
+              "InstanceId": "ci-1",
+              "DatasetId": "SYNTH.B",
+              "ClassId": "SYNTH:Device",
+              "Name": "different-purpose",
+              "SerialNumber": "S-001",
+              "SourceList": "feed-b"
+            }
+          }
+        ],
+        "offset": 0,
+        "limit": 3,
+        "total": null,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "query_form",
+            "backend": "arapi",
+            "form": "SYNTH:CI"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "E1",
+      "server": "gateway",
+      "tool": "get_entry",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "entry_id": "synthetic-entry-1",
+        "fields": [
+          "InstanceId",
+          "DatasetId",
+          "ClassId",
+          "Name",
+          "SerialNumber",
+          "SourceList"
+        ]
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "entry_id": "synthetic-entry-1",
+        "entry": {
+          "values": {
+            "InstanceId": "ci-1",
+            "DatasetId": "SYNTH.A",
+            "ClassId": "SYNTH:Device",
+            "Name": "shared-name",
+            "SerialNumber": "S-001",
+            "SourceList": "feed-a"
+          }
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_entry",
+            "backend": "arapi",
+            "form": "SYNTH:CI",
+            "entry_id": "synthetic-entry-1"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "server": "gateway",
+      "tool": "query_form",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Relationship",
+        "fields": [
+          "RelationshipId",
+          "DatasetId",
+          "ClassId",
+          "SourceInstanceId",
+          "SourceDatasetId",
+          "SourceClassId",
+          "DestinationInstanceId",
+          "DestinationDatasetId",
+          "DestinationClassId"
+        ],
+        "qualification": "'DatasetId' = \"SYNTH.A\"",
+        "offset": 0,
+        "limit": 2,
+        "include_total": false
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Relationship",
+        "entries": [
+          {
+            "values": {
+              "RelationshipId": "r1",
+              "DatasetId": "SYNTH.A",
+              "ClassId": "SYNTH:Depends",
+              "SourceInstanceId": "ci-1",
+              "SourceDatasetId": "SYNTH.A",
+              "SourceClassId": "SYNTH:Device",
+              "DestinationInstanceId": "ci-missing",
+              "DestinationDatasetId": "SYNTH.A",
+              "DestinationClassId": "SYNTH:Device"
+            }
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": null,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "query_form",
+            "backend": "arapi",
+            "form": "SYNTH:Relationship"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "c1",
+      "identity": {
+        "instance_id": "ci-1",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "shared-name",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-a"
+      },
+      "source_ref": "O1"
+    },
+    {
+      "id": "c2",
+      "identity": {
+        "instance_id": "ci-2",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "shared-name",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-a"
+      },
+      "source_ref": "O1"
+    },
+    {
+      "id": "c3",
+      "identity": {
+        "instance_id": "ci-1",
+        "dataset": "SYNTH.B",
+        "class_id": "SYNTH:Device"
+      },
+      "attributes": {
+        "Name": "different-purpose",
+        "SerialNumber": "S-001",
+        "SourceList": "feed-b"
+      },
+      "source_ref": "O1"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "dataset": "SYNTH.A",
+      "class_id": "SYNTH:Depends",
+      "source": {
+        "instance_id": "ci-1",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "destination": {
+        "instance_id": "ci-missing",
+        "dataset": "SYNTH.A",
+        "class_id": "SYNTH:Device"
+      },
+      "source_ref": "O2",
+      "rule_ref": "R2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "category": "unresolved_endpoint",
+      "assessment": "hypothesis",
+      "text": "The destination is absent from the partial endpoint sample; an orphan is unproven.",
+      "subject_refs": [
+        "r1"
+      ],
+      "source_refs": [
+        "O1",
+        "O2",
+        "R2"
+      ],
+      "rule_ref": "R2",
+      "alternatives": [
+        "The sample or rule applicability may be incomplete."
+      ],
+      "limitations": [
+        "No deployed state or causal proof is established."
+      ],
+      "next_evidence": [
+        "Supply scoped independent evidence that distinguishes the alternatives."
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "limitations": [
+      "Only supplied fictional evidence is available; no live state or complete corpus is established."
+    ]
+  },
+  "root_cause_status": "unconfirmed",
+  "causal_evidence_refs": [],
+  "resolution": null,
+  "duplicate_candidates": [],
+  "corpus_duplicate_check": "unverified",
+  "article": null,
+  "decision": "partial_evidence",
+  "delivery": {
+    "destination": "conversation",
+    "classification": "internal",
+    "review_required": true,
+    "publication": false,
+    "ingestion": false,
+    "indexing": false
+  }
+}

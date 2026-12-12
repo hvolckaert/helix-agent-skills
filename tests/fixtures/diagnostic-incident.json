@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "workflow": "incident",
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "environment": "dev",
+    "product": "synthetic-product",
+    "documentary_version": "1.0",
+    "deployed_ar_version": "unverified",
+    "deployed_cmdb_version": "unverified",
+    "datasets": [
+      "SYNTH.A",
+      "SYNTH.B"
+    ],
+    "incident_id": "synthetic-incident-1"
+  },
+  "sources": [
+    {
+      "id": "H",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T11:00:00Z",
+      "incident_id": "synthetic-incident-1",
+      "outcome": null,
+      "locator": "supplied:H",
+      "section": "Synthetic evidence",
+      "content": "The supplied health snapshot covers arapi_bridge only at an earlier time; it does not prove end-to-end health.",
+      "recording_id": "H1"
+    },
+    {
+      "id": "ERR",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T12:10:00Z",
+      "incident_id": "synthetic-incident-1",
+      "outcome": null,
+      "locator": "supplied:ERR",
+      "section": "Synthetic evidence",
+      "content": "A later fictional timeout occurred; SYNTHETIC_TIMEOUT is a fixture label, not a verified Gateway constant.",
+      "recording_id": "ERR"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "H1",
+      "server": "gateway",
+      "tool": "health_check",
+      "arguments": {
+        "environment": "dev"
+      },
+      "response": {
+        "environment": "dev",
+        "status": "healthy",
+        "cached": true,
+        "checks": [
+          {
+            "component": "arapi_bridge",
+            "status": "healthy",
+            "latency_ms": 7,
+            "error_code": null
+          }
+        ],
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "health_check",
+            "backend": "health"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "health",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "ERR",
+      "server": "gateway",
+      "tool": "get_entry",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:CI",
+        "entry_id": "synthetic-entry-1",
+        "fields": [
+          "InstanceId"
+        ]
+      },
+      "error": {
+        "code": "SYNTHETIC_TIMEOUT",
+        "operation_id": "synthetic-operation-1"
+      }
+    }
+  ],
+  "entities": [],
+  "relationships": [],
+  "findings": [
+    {
+      "id": "F1",
+      "category": "incident_hypothesis",
+      "assessment": "hypothesis",
+      "text": "An intermittent transport or operation-specific failure is possible; an earlier healthy bridge does not determine cause.",
+      "subject_refs": [],
+      "source_refs": [
+        "H",
+        "ERR"
+      ],
+      "rule_ref": null,
+      "alternatives": [
+        "The sample or rule applicability may be incomplete."
+      ],
+      "limitations": [
+        "No deployed state or causal proof is established."
+      ],
+      "next_evidence": [
+        "Supply scoped independent evidence that distinguishes the alternatives."
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "limitations": [
+      "Only supplied fictional evidence is available; no live state or complete corpus is established."
+    ]
+  },
+  "root_cause_status": "unconfirmed",
+  "causal_evidence_refs": [],
+  "resolution": null,
+  "duplicate_candidates": [],
+  "corpus_duplicate_check": "unverified",
+  "article": null,
+  "decision": "partial_evidence",
+  "delivery": {
+    "destination": "conversation",
+    "classification": "internal",
+    "review_required": true,
+    "publication": false,
+    "ingestion": false,
+    "indexing": false
+  }
+}

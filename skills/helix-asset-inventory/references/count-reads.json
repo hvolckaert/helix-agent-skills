@@ -1,0 +1,17 @@
+{
+  "count": {
+    "environment": "<target>",
+    "form": "<asset form>",
+    "fields": ["<lifecycle field>"],
+    "qualification": "'<dataset field>' = <dataset literal> AND '<lifecycle field>' = <selection code>",
+    "include_total": true,
+    "limit": 1,
+    "offset": 0
+  },
+  "partition_filters": {
+    "before": "'<created field>' < <end literal>",
+    "between": "'<created field>' >= <start literal> AND '<created field>' < <end literal>",
+    "from": "'<created field>' >= <start literal>",
+    "null_date": "'<created field>' = $NULL$"
+  }
+}

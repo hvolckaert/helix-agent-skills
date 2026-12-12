@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "inspected_on": "2026-11-15",
+  "method": "Read-only GitHub source and documentation inspection; no live MCP calls.",
+  "servers": {
+    "gateway": {
+      "repository": "hvolckaert/helix-mcp-gateway",
+      "commit": "7d46302532603ce1a23a8d1e0d351818491aa0ae",
+      "package_version": "0.18.0",
+      "tag": "v0.18.0",
+      "tag_commit": "835fcff8212b6cdbc6ba49c2a3f1ab433dfb7757",
+      "commits_after_tag": 1,
+      "tool_count": 25,
+      "read_provenance_tool_count": 18,
+      "documentation_urls": [
+        "https://github.com/hvolckaert/helix-mcp-gateway/blob/7d46302532603ce1a23a8d1e0d351818491aa0ae/README.md",
+        "https://github.com/hvolckaert/helix-mcp-gateway/blob/7d46302532603ce1a23a8d1e0d351818491aa0ae/docs/installation.md",
+        "https://github.com/hvolckaert/helix-mcp-gateway/blob/7d46302532603ce1a23a8d1e0d351818491aa0ae/docs/mcp-tools.md",
+        "https://github.com/hvolckaert/helix-mcp-gateway/blob/7d46302532603ce1a23a8d1e0d351818491aa0ae/docs/sql.md",
+        "https://github.com/hvolckaert/helix-mcp-gateway/blob/7d46302532603ce1a23a8d1e0d351818491aa0ae/docs/form-writes.md"
+      ]
+    },
+    "knowledge": {
+      "repository": "hvolckaert/helix-mcp-knowledge",
+      "commit": "a5fb9e159d87173feb0724f00444692982699911",
+      "package_version": "1.31.9",
+      "tag": "v1.31.9",
+      "tag_commit": "d0a8c426d709e8023bb0dfef2e4cfcbee8621309",
+      "commits_after_tag": 2,
+      "tool_count": 9,
+      "documentation_urls": [
+        "https://github.com/hvolckaert/helix-mcp-knowledge/blob/a5fb9e159d87173feb0724f00444692982699911/README.md",
+        "https://github.com/hvolckaert/helix-mcp-knowledge/blob/a5fb9e159d87173feb0724f00444692982699911/docs/agent-architecture.md",
+        "https://github.com/hvolckaert/helix-mcp-knowledge/blob/a5fb9e159d87173feb0724f00444692982699911/docs/integrated-read-only-preflight-report.md",
+        "https://github.com/hvolckaert/helix-mcp-knowledge/blob/a5fb9e159d87173feb0724f00444692982699911/docs/mcp-client-integration.md",
+        "https://github.com/hvolckaert/helix-mcp-knowledge/blob/a5fb9e159d87173feb0724f00444692982699911/docs/release-status.md"
+      ]
+    }
+  },
+  "operational_extensions": {
+    "gateway_cmdb": {
+      "repository": "hvolckaert/helix-mcp-gateway",
+      "tag": "v0.19.0",
+      "commit": "2a2259e273f2b6f0831e13fc1ca460627fdb0011",
+      "contract": "gateway-cmdb.tools.json",
+      "additional_tools": 3
+    }
+  }
+}

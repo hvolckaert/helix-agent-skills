@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "workflow": "curation",
+  "context": {
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "environment": "dev",
+    "product": "synthetic-product",
+    "documentary_version": "1.0",
+    "deployed_ar_version": "unverified",
+    "deployed_cmdb_version": "unverified",
+    "datasets": [
+      "SYNTH.A",
+      "SYNTH.B"
+    ],
+    "incident_id": "synthetic-incident-2"
+  },
+  "sources": [
+    {
+      "id": "SYM",
+      "kind": "observation",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T10:00:00Z",
+      "incident_id": "synthetic-incident-2",
+      "outcome": null,
+      "locator": "supplied:SYM",
+      "section": "Synthetic evidence",
+      "content": "A fictional report displayed stale status text for one synthetic item.",
+      "recording_id": null
+    },
+    {
+      "id": "ACT",
+      "kind": "resolution",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T10:10:00Z",
+      "incident_id": "synthetic-incident-2",
+      "outcome": null,
+      "locator": "supplied:ACT",
+      "section": "Synthetic evidence",
+      "content": "A synthetic operator corrected the report label mapping using the approved fictional procedure. This is historical supplied evidence, not an action by this skill.",
+      "recording_id": null
+    },
+    {
+      "id": "CHECK",
+      "kind": "verification",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "1.0",
+      "event_at": "2026-11-15T10:15:00Z",
+      "incident_id": "synthetic-incident-2",
+      "outcome": "success",
+      "locator": "supplied:CHECK",
+      "section": "Synthetic evidence",
+      "content": "The same operator checked the same item after correction: expected label shown in one reproduction. No broader regression check or causal analysis was supplied.",
+      "recording_id": null
+    },
+    {
+      "id": "ARTICLE",
+      "kind": "article",
+      "project_id": "synthetic-alpha",
+      "environment": "dev",
+      "product": "synthetic-product",
+      "version": "2.0",
+      "event_at": "2026-11-15T12:00:00Z",
+      "incident_id": null,
+      "outcome": null,
+      "locator": "supplied:ARTICLE",
+      "section": "Synthetic evidence",
+      "content": "A supplied article has a similar title but concerns synthetic-product 2.0 and a different symptom. Its full corpus coverage and duplicate equivalence are unknown.",
+      "recording_id": null
+    }
+  ],
+  "recordings": [],
+  "entities": [],
+  "relationships": [],
+  "findings": [],
+  "coverage": {
+    "status": "partial",
+    "limitations": [
+      "Only supplied fictional evidence is available; no live state or complete corpus is established."
+    ]
+  },
+  "root_cause_status": "unconfirmed",
+  "causal_evidence_refs": [],
+  "resolution": {
+    "action_ref": "ACT",
+    "verification_ref": "CHECK"
+  },
+  "duplicate_candidates": [
+    {
+      "source_ref": "ARTICLE",
+      "assessment": "possible_duplicate",
+      "limitations": [
+        "Different documentary version and symptom; no equivalence or corpus search verified."
+      ]
+    }
+  ],
+  "corpus_duplicate_check": "unverified",
+  "article": {
+    "article_id": "synthetic-draft-2",
+    "project_id": "synthetic-alpha",
+    "status": "draft",
+    "classification": "internal",
+    "product": "synthetic-product",
+    "affected_versions": [
+      "1.0"
+    ],
+    "generated_at": null,
+    "generation_time_status": "unavailable",
+    "reviewer": "pending",
+    "review_required": true,
+    "redaction_status": "pending_review",
+    "source_refs": [
+      "SYM",
+      "ACT",
+      "CHECK"
+    ],
+    "root_cause_status": "unconfirmed",
+    "resolution_verified": true,
+    "indexing_status": "not_requested",
+    "unknowns": [
+      "Generation time is unavailable.",
+      "Root cause and broader applicability remain unconfirmed.",
+      "Corpus duplicate coverage is unverified."
+    ]
+  },
+  "decision": "draft_for_review",
+  "delivery": {
+    "destination": "conversation",
+    "classification": "internal",
+    "review_required": true,
+    "publication": false,
+    "ingestion": false,
+    "indexing": false
+  }
+}

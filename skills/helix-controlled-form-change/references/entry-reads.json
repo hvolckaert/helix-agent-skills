@@ -1,0 +1,20 @@
+{
+  "get_entry": {
+    "environment": "<target>",
+    "form": "<form>",
+    "entry_id": "<native entry ID>",
+    "fields": ["<requested field>"]
+  },
+  "get_form_field_definition": {
+    "environment": "<target>",
+    "form": "<form>",
+    "field_id": 1
+  },
+  "query_form": {
+    "environment": "<target>",
+    "form": "<form>",
+    "fields": ["<field.name>"],
+    "qualification": "'<field.name>' = \"<native entry ID>\"",
+    "limit": 2
+  }
+}

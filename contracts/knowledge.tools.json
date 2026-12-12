@@ -1,0 +1,442 @@
+{
+  "capture": "static-source-signatures",
+  "scope": "Input annotation types/defaults only; server/service validators remain authoritative.",
+  "sources": [
+    {
+      "path": "src/helix_mcp_knowledge/tools/__init__.py",
+      "sha256": "9db4d5ec127c1e723c437f7095ed6aa64fdebcdc10933c3248ecae30f06c3323"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/annotations.py",
+      "sha256": "5e4d529574a4524a7b34e0ffd78acf4b50b66fc0f737d18b4c1eaae9fd45477f"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/get_active_project.py",
+      "sha256": "6073dc8ff7bddf0656c70b79370723cab05bcd1514aa0d1ca51e557e6faa97c9"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/get_section.py",
+      "sha256": "709fbd91d9e44d7762a373b94e02d6810faf7ebfd6f60a2dc9da1a8a49dcab2e"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/get_sync_status.py",
+      "sha256": "afb24c8f344a79aea16fbe8ff56b9cc34c3b92d47d7d4b32cfa19aa727a57b46"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/get_update_status.py",
+      "sha256": "09bdbda5cb4146cb82c2bb55c888b9b18a607cb63f2b304f960f7fd7c957220d"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/list_products.py",
+      "sha256": "f90e198378e3ba8622c0eee0bf06185893bddd1653ebb8311998c14897519a53"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/list_projects.py",
+      "sha256": "2443b16fdfcb599ad043a6933bc499ac09630cf40f012670c9d38f9d5f8c3022"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/list_versions.py",
+      "sha256": "dbbdc53c27b420d2c357773559fc6367521307a427c7365f64c59b8f9617acc2"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/search_docs.py",
+      "sha256": "5dbe6c775fc09f20b6ed4f59062063c88e6a51c52afb1ba483340b461dc511fd"
+    },
+    {
+      "path": "src/helix_mcp_knowledge/tools/set_active_project.py",
+      "sha256": "80497d04092fc7184f0c862b710f32eaedc3e628c3da632a0238cc089cec7706"
+    }
+  ],
+  "tools": {
+    "get_active_project": {
+      "parameters": [],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "ActiveProjectResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/get_active_project.py",
+        "line": 17
+      }
+    },
+    "get_section": {
+      "parameters": [
+        {
+          "name": "chunk_id",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "context_before",
+          "annotation": "int",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "context_after",
+          "annotation": "int",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "project_id",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chunk_id": {
+            "type": "string"
+          },
+          "context_before": {
+            "type": "integer",
+            "default": 1
+          },
+          "context_after": {
+            "type": "integer",
+            "default": 1
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "chunk_id"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "SectionResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/get_section.py",
+        "line": 20
+      }
+    },
+    "get_sync_status": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "SyncStatusResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/get_sync_status.py",
+        "line": 20
+      }
+    },
+    "get_update_status": {
+      "parameters": [
+        {
+          "name": "refresh",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "UpdateStatus",
+      "annotation_profile": "REMOTE_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/get_update_status.py",
+        "line": 20
+      }
+    },
+    "list_products": {
+      "parameters": [],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "ProductListResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/list_products.py",
+        "line": 20
+      }
+    },
+    "list_projects": {
+      "parameters": [
+        {
+          "name": "include_archived",
+          "annotation": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "include_archived": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "ProjectListResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/list_projects.py",
+        "line": 19
+      }
+    },
+    "list_versions": {
+      "parameters": [
+        {
+          "name": "product",
+          "annotation": "str",
+          "required": true
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "product"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "VersionListResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/list_versions.py",
+        "line": 20
+      }
+    },
+    "search_docs": {
+      "parameters": [
+        {
+          "name": "query",
+          "annotation": "str",
+          "required": true
+        },
+        {
+          "name": "project_id",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "source_scope",
+          "annotation": "SourceScope",
+          "required": false,
+          "default": "all_relevant"
+        },
+        {
+          "name": "product",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "version",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "document_types",
+          "annotation": "list[DocumentType] | None",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "top_k",
+          "annotation": "int | None",
+          "required": false,
+          "default": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "source_scope": {
+            "type": "string",
+            "enum": [
+              "bmc_official",
+              "project",
+              "all_relevant"
+            ],
+            "default": "all_relevant"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "document_types": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "concept",
+                    "reference",
+                    "architecture",
+                    "administration",
+                    "howto",
+                    "api",
+                    "cdm",
+                    "release_notes",
+                    "troubleshooting",
+                    "development",
+                    "integration",
+                    "procedure",
+                    "design",
+                    "decision",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "top_k": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "return_annotation": "SearchResponse",
+      "annotation_profile": "LOCAL_READ_ONLY",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/search_docs.py",
+        "line": 22
+      }
+    },
+    "set_active_project": {
+      "parameters": [
+        {
+          "name": "project_id",
+          "annotation": "str | None",
+          "required": false,
+          "default": null
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "return_annotation": "ActiveProjectResponse",
+      "annotation_profile": "SESSION_MUTATION",
+      "source": {
+        "path": "src/helix_mcp_knowledge/tools/set_active_project.py",
+        "line": 19
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "target": "dev",
+  "dataset": "Training.Asset",
+  "label": "In Inventory",
+  "forms": {
+    "AST:LanternDevice": {
+      "join": "inner",
+      "core_class_filter": null,
+      "fields": [
+        {"id": 4101, "name": "Data Set Id", "type": "character", "source": ["Training:Core", "dataset"]},
+        {"id": 4102, "name": "Lifecycle", "type": "selection", "source": ["Training:Attributes", "device_state"], "values": {"In Inventory": 9, "In Use": 3}},
+        {"id": 4103, "name": "Data Set Display", "type": "display", "source": null},
+        {"id": 4104, "name": "Created", "type": "time", "source": ["Training:Core", "created"]}
+      ]
+    },
+    "AST:LanternTerminal": {
+      "join": "left",
+      "core_class_filter": "Terminal",
+      "fields": [
+        {"id": 5101, "name": "Data Set Id", "type": "display", "source": null},
+        {"id": 5102, "name": "Owning Dataset", "type": "character", "source": ["Training:Core", "dataset"]},
+        {"id": 5103, "name": "Terminal State", "type": "selection", "source": ["Training:Attributes", "terminal_state"], "values": {"In Inventory": 37, "In Use": 9}},
+        {"id": 5104, "name": "Created", "type": "time", "source": ["Training:Core", "created"]}
+      ]
+    }
+  },
+  "join_keys": [["origin", "origin"], ["token", "token"]],
+  "identity_fields": ["dataset", "class", "instance"],
+  "core_columns": ["dataset", "class", "instance", "origin", "token", "created"],
+  "core": [
+    ["Training.Asset", "Terminal", "one", "copper", "p1", "2032-06-15T00:00:00Z"],
+    ["Training.Asset", "Device", "two", "copper", "p2", null],
+    ["Training.Other", "Terminal", "one", "silver", "p1", "2032-06-01T00:00:00Z"],
+    ["Training.Asset", "Terminal", "four", "copper", "p4", "2032-06-18T00:00:00Z"],
+    ["Training.Gaps", "Terminal", "absent-attributes", "silver", "p4", "2032-06-18T00:00:00Z"],
+    ["Training.Gaps", "Terminal", "null-lifecycle", "silver", "p6", "2032-06-18T00:00:00Z"]
+  ],
+  "attributes_columns": ["origin", "token", "device_state", "terminal_state"],
+  "attributes": [
+    ["copper", "p1", 9, 37],
+    ["copper", "p2", 9, null],
+    ["silver", "p1", 9, 37],
+    ["copper", "p4", 3, 9],
+    ["silver", "p6", null, null]
+  ],
+  "count_read_at": "2032-07-01T09:00:00Z",
+  "partition_read_times": {
+    "early": "2032-07-01T09:01:00Z",
+    "middle-left": "2032-07-01T09:02:00Z",
+    "middle-right": "2032-07-01T09:03:00Z",
+    "late": "2032-07-01T09:04:00Z",
+    "undated": "2032-07-01T09:05:00Z"
+  },
+  "partitions": [
+    {"id": "early", "start": null, "end": "2032-06-01T00:00:00Z"},
+    {"id": "middle", "start": "2032-06-01T00:00:00Z", "end": "2032-07-01T00:00:00Z", "outcome": "timeout"},
+    {"id": "middle-left", "start": "2032-06-01T00:00:00Z", "end": "2032-06-15T00:00:00Z", "replaces": "middle"},
+    {"id": "middle-right", "start": "2032-06-15T00:00:00Z", "end": "2032-07-01T00:00:00Z", "replaces": "middle"},
+    {"id": "late", "start": "2032-07-01T00:00:00Z", "end": null},
+    {"id": "undated", "null_date": true}
+  ]
+}

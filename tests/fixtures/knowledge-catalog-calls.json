@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "not_live": true,
+  "calls": [
+    {
+      "server": "knowledge",
+      "tool": "list_products",
+      "arguments": {},
+      "response": {
+        "products": [
+          {
+            "product_id": "synthetic-product",
+            "name": "Synthetic Product",
+            "aliases": [],
+            "configured": true,
+            "indexed": true
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "list_versions",
+      "arguments": {
+        "product": "synthetic-product"
+      },
+      "response": {
+        "product": "synthetic-product",
+        "versions": [
+          {
+            "version": "1.0",
+            "indexed": true
+          },
+          {
+            "version": "2.0",
+            "indexed": false
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "list_projects",
+      "arguments": {
+        "include_archived": false
+      },
+      "response": {
+        "projects": [
+          {
+            "id": "synthetic-alpha",
+            "name": "Synthetic Alpha",
+            "status": "active",
+            "products": {
+              "synthetic-product": "1.0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "get_sync_status",
+      "arguments": {
+        "project_id": "synthetic-alpha"
+      },
+      "response": {
+        "official": {
+          "status": "ready",
+          "ready": true,
+          "automatic_sync": false,
+          "indexed_documents": 1,
+          "indexed_chunks": 1,
+          "configured_products": {
+            "synthetic-product": [
+              "1.0"
+            ]
+          }
+        },
+        "project": {
+          "project_id": "synthetic-alpha",
+          "context_source": "explicit",
+          "status": "ready",
+          "ready": true,
+          "automatic_sync": false,
+          "products": {
+            "synthetic-product": "1.0"
+          },
+          "indexed_documents": 1,
+          "indexed_chunks": 1
+        }
+      }
+    }
+  ]
+}

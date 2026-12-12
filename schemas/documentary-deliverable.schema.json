@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 1 documentary deliverable",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorized_project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_mode": {
+          "enum": [
+            "knowledge",
+            "supplied",
+            "mixed"
+          ]
+        },
+        "knowledge_available": {
+          "type": "boolean"
+        },
+        "environment": {
+          "const": null
+        },
+        "verified_deployed_version": {
+          "const": "unverified"
+        }
+      },
+      "required": [
+        "project_id",
+        "authorized_project_id",
+        "product",
+        "version",
+        "source_mode",
+        "knowledge_available",
+        "environment",
+        "verified_deployed_version"
+      ],
+      "additionalProperties": false
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "server": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool": {
+            "type": "string",
+            "minLength": 1
+          },
+          "arguments": {
+            "type": "object"
+          },
+          "response": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "server",
+          "tool",
+          "arguments",
+          "response"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "official_documentation",
+              "project_documentation",
+              "supplied_material"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "knowledge",
+              "supplied"
+            ]
+          },
+          "project_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chunk_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "search_call": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "section_call": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "supplied_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "source_id",
+          "kind",
+          "origin",
+          "project_id",
+          "product",
+          "version",
+          "document_id",
+          "chunk_id",
+          "section",
+          "source_ref",
+          "recorded_at",
+          "search_call",
+          "section_call",
+          "supplied_by",
+          "limitations"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "origin": {
+                  "const": "knowledge"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "search_call": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "section_call": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "chunk_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "official_documentation",
+                    "project_documentation"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "enum": [
+              "supported",
+              "hypothesis",
+              "unknown"
+            ]
+          },
+          "version_specific": {
+            "type": "boolean"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "claim_id",
+          "text",
+          "assessment",
+          "version_specific",
+          "source_ids",
+          "limitations"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "assessment": {
+                  "enum": [
+                    "supported",
+                    "hypothesis"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "source_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "assessment": {
+                  "enum": [
+                    "hypothesis",
+                    "unknown"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "limitations": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "decision": {
+      "enum": [
+        "ready_documentary",
+        "partial_evidence",
+        "not_configured",
+        "blocked"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "document": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "conversation",
+            "file"
+          ]
+        },
+        "explicitly_authorized": {
+          "type": "boolean"
+        },
+        "outside_source_repository": {
+          "type": "boolean"
+        },
+        "outside_knowledge_roots": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "explicitly_authorized",
+        "outside_source_repository",
+        "outside_knowledge_roots"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "synthetic",
+    "context",
+    "calls",
+    "sources",
+    "claims",
+    "decision",
+    "limitations",
+    "document",
+    "destination"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,75 @@
+{
+  "instances": {
+    "environment": "<target>", "form": "UDM:ExecutionInstance",
+    "qualification": "'Name' = \"<object>\" AND 'Type' = <type literal>",
+    "fields": ["<row field>", "Name", "Type", "Execution Instance Name", "Atrium Integrator Object ID"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 5, "offset": 0
+  },
+  "current_status": {
+    "environment": "<target>", "form": "UDM:ExecutionStatus",
+    "qualification": "'Name' = \"<object>\" AND 'Type' = <type literal> AND 'Execution Instance Name' = \"<instance>\"",
+    "fields": ["<row field>", "Name", "Type", "Execution Instance Name", "Status", "Number of Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 2, "offset": 0
+  },
+  "current_instances": {
+    "environment": "<target>", "form": "UDM:ExecutionStatus",
+    "qualification": "'Name' = \"<object>\" AND 'Type' = <type literal>",
+    "fields": ["<row field>", "Name", "Type", "Execution Instance Name", "Status", "Number of Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 5, "offset": 0
+  },
+  "step_candidates": {
+    "environment": "<target>", "form": "UDM:StepStatus",
+    "qualification": "'Transformation Name' = \"<transformation>\"",
+    "fields": ["<row field>", "Transformation Name", "Execution Instance Name", "Step Name", "Step Copy Number", "Status of the step"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "step_copies": {
+    "environment": "<target>", "form": "UDM:StepStatus",
+    "qualification": "'Transformation Name' = \"<transformation>\" AND 'Execution Instance Name' = \"<transformation instance>\"",
+    "fields": ["<row field>", "Transformation Name", "Execution Instance Name", "Step Name", "Step Copy Number", "Status of the step", "Number of Lines Written"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "child_log_candidates": {
+    "environment": "<target>", "form": "UDM:TransformationLog",
+    "qualification": "'Trans Name' = \"<transformation>\" AND 'Trans ID' = <trans ID literal> AND 'Log Date' >= <start literal> AND 'Log Date' <= <end literal>",
+    "fields": ["<row field>", "Trans Name", "Trans ID", "Batch ID", "Channel ID", "Carte Object ID", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "attempt_entries": {
+    "environment": "<target>", "form": "UDM:JobEntryLog",
+    "qualification": "'Job Name' = \"<job>\" AND 'Job ID' = <job ID literal> AND 'Carte Object ID' = \"<carte ID>\"",
+    "fields": ["<row field>", "Job Name", "Job ID", "Job Entry Name", "Carte Object ID", "Batch ID", "Channel ID", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "attempt_step": {
+    "environment": "<target>", "form": "UDM:StepLog",
+    "qualification": "'Carte Object ID' = \"<carte ID>\" AND 'Trans Name' = \"<transformation>\" AND 'Step Name' = \"<step>\" AND 'CopyNr' = <copy>",
+    "fields": ["<row field>", "Carte Object ID", "Trans Name", "Trans ID", "Batch ID", "Step Name", "CopyNr", "Channel ID", "Log Date", "Lines Written", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "step_edge": {
+    "environment": "<target>", "form": "UDM:LoggingChannelLog",
+    "qualification": "'Channel ID' = \"<step channel>\" AND 'Batch ID' = <child batch literal> AND 'Logging Object Type' = \"<step type>\" AND 'Object Name' = \"<step>\"",
+    "fields": ["<row field>", "Channel ID", "Parent Channel ID", "Batch ID", "Logging Object Type", "Object Name", "Object Copy", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "transformation_edge": {
+    "environment": "<target>", "form": "UDM:LoggingChannelLog",
+    "qualification": "'Channel ID' = \"<parent channel>\" AND 'Batch ID' = <child batch literal> AND 'Logging Object Type' = \"<transformation type>\" AND 'Object ID' = <trans ID literal> AND 'Object Name' = \"<transformation>\"",
+    "fields": ["<row field>", "Channel ID", "Batch ID", "Logging Object Type", "Object ID", "Object Name", "Log Date"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "performance_with_carte": {
+    "environment": "<target>", "form": "UDM:StepPerformanceLog",
+    "qualification": "'Carte Object ID' = \"<carte ID>\" AND 'Trans Name' = \"<transformation>\" AND 'Trans ID' = <trans ID literal> AND 'Batch ID' = <child batch literal> AND 'Step Name' = \"<step>\" AND 'CopyNr' = <copy> AND 'Log Date' >= <start literal> AND 'Log Date' <= <end literal>",
+    "fields": ["<row field>", "Carte Object ID", "Trans Name", "Trans ID", "Batch ID", "Step Name", "CopyNr", "Sequence Nr", "Log Date", "Lines Written"],
+    "sort": [{"field": "Log Date", "direction": "asc"}, {"field": "Sequence Nr", "direction": "asc"}, {"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "performance": {
+    "environment": "<target>", "form": "UDM:StepPerformanceLog",
+    "qualification": "'Trans Name' = \"<transformation>\" AND 'Trans ID' = <trans ID literal> AND 'Batch ID' = <child batch literal> AND 'Step Name' = \"<step>\" AND 'CopyNr' = <copy> AND 'Log Date' >= <start literal> AND 'Log Date' <= <end literal>",
+    "fields": ["<row field>", "Trans Name", "Trans ID", "Batch ID", "Step Name", "CopyNr", "Sequence Nr", "Log Date", "Lines Written", "Input Buffer Rows", "Output Buffer Rows"],
+    "sort": [{"field": "Log Date", "direction": "desc"}, {"field": "Sequence Nr", "direction": "desc"}, {"field": "<row field>", "direction": "asc"}],
+    "limit": 10, "offset": 0
+  }
+}

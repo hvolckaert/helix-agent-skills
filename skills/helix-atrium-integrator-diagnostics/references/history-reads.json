@@ -1,0 +1,59 @@
+{
+  "latest_run": {
+    "environment": "<target>", "form": "UDM:JobLog",
+    "qualification": "'Job Name' = \"<job>\"",
+    "fields": ["<row field>", "Job Name", "Log Date", "Status", "Errors", "Lines Rejected", "Channel ID"],
+    "sort": [{"field": "Log Date", "direction": "desc"}, {"field": "<row field>", "direction": "asc"}],
+    "limit": 2, "offset": 0
+  },
+  "recent_job_events": {
+    "environment": "<target>", "form": "UDM:JobLog",
+    "qualification": "'Job Name' = \"<job>\" AND 'Log Date' <= <through literal>",
+    "fields": ["<row field>", "Job Name", "Job ID", "Log Date", "Status", "Errors", "Channel ID"],
+    "sort": [{"field": "Log Date", "direction": "desc"}, {"field": "<row field>", "direction": "asc"}],
+    "limit": 6, "offset": 0
+  },
+  "last_failure": {
+    "environment": "<target>", "form": "UDM:JobLog",
+    "qualification": "'Job Name' = \"<job>\" AND ('Status' = <error code> OR ('Status' = <end code> AND 'Errors' > 0))",
+    "fields": ["<row field>", "Job Name", "Log Date", "Status", "Errors", "Lines Rejected", "Channel ID"],
+    "sort": [{"field": "Log Date", "direction": "desc"}, {"field": "<row field>", "direction": "asc"}],
+    "limit": 2, "offset": 0
+  },
+  "children": {
+    "environment": "<target>", "form": "UDM:LoggingChannelLog",
+    "qualification": "'Parent Channel ID' = \"<parent channel>\"",
+    "fields": ["<row field>", "Parent Channel ID", "Channel ID", "Logging Object Type", "Object Name", "Object Copy"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "job_entry": {
+    "environment": "<target>", "form": "UDM:JobEntryLog",
+    "qualification": "'Job Name' = \"<job>\" AND 'Channel ID' = \"<entry channel>\"",
+    "fields": ["<row field>", "Job Name", "Job Entry Name", "Channel ID", "Result", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "transformation": {
+    "environment": "<target>", "form": "UDM:TransformationLog",
+    "qualification": "'Channel ID' = \"<transformation channel>\" AND 'Trans Name' = \"<transformation>\"",
+    "fields": ["<row field>", "Trans Name", "Channel ID", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "job_entry_by_parent": {
+    "environment": "<target>", "form": "UDM:JobEntryLog",
+    "qualification": "'Job Name' = \"<job>\" AND 'Channel ID' = \"<job channel>\" AND 'Job Entry Name' = \"<entry name>\"",
+    "fields": ["<row field>", "Job Name", "Job Entry Name", "Channel ID", "Result", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "carte_candidates": {
+    "environment": "<target>", "form": "UDM:TransformationLog",
+    "qualification": "'Carte Object ID' = \"<carte ID>\" AND 'Trans Name' = \"<transformation>\"",
+    "fields": ["<row field>", "Trans Name", "Carte Object ID", "Channel ID", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  },
+  "step": {
+    "environment": "<target>", "form": "UDM:StepLog",
+    "qualification": "'Channel ID' = \"<step channel>\" AND 'Trans Name' = \"<transformation>\" AND 'Step Name' = \"<step>\" AND 'CopyNr' = <copy>",
+    "fields": ["<row field>", "Trans Name", "Step Name", "CopyNr", "Channel ID", "Errors"],
+    "sort": [{"field": "<row field>", "direction": "asc"}], "limit": 10, "offset": 0
+  }
+}

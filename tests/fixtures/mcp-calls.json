@@ -1,0 +1,360 @@
+{
+  "synthetic": true,
+  "not_live": true,
+  "calls": [
+    {
+      "server": "gateway",
+      "tool": "list_form_fields",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "fields": [
+          {
+            "id": 7,
+            "name": "Status",
+            "datatype": "ENUM"
+          },
+          {
+            "id": 1001,
+            "name": "Status",
+            "datatype": "CHAR"
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": 3,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_form_fields",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "entry_id": null,
+            "field_id": null,
+            "view_id": null,
+            "schema_name": null,
+            "object_name": null,
+            "plan_id": null,
+            "plan_digest": null
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T11:00:00Z",
+          "cached": true,
+          "cache_reads": [
+            {
+              "kind": "field_catalog",
+              "read_at": "2026-11-15T11:00:00Z",
+              "cached": true
+            }
+          ],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "server": "gateway",
+      "tool": "get_form_field_selection_values",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field_id": 7
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "field": {
+          "id": 7,
+          "name": "Status",
+          "datatype": "ENUM",
+          "selection_style": "custom",
+          "values": [
+            {
+              "number": 10,
+              "label": "Synthetic active"
+            },
+            {
+              "number": 90,
+              "label": "Synthetic retired"
+            }
+          ]
+        },
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_form_field_selection_values",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "entry_id": null,
+            "field_id": 7,
+            "view_id": null,
+            "schema_name": null,
+            "object_name": null,
+            "plan_id": null,
+            "plan_digest": null
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "server": "gateway",
+      "tool": "query_form",
+      "arguments": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "fields": [
+          "Status"
+        ],
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "form": "SYNTH:Device",
+        "entries": [
+          {
+            "values": {
+              "Status": 10
+            }
+          },
+          {
+            "values": {
+              "Status": 90
+            }
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "total": null,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "query_form",
+            "backend": "arapi",
+            "form": "SYNTH:Device",
+            "entry_id": null,
+            "field_id": null,
+            "view_id": null,
+            "schema_name": null,
+            "object_name": null,
+            "plan_id": null,
+            "plan_digest": null
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "server": "gateway",
+      "tool": "plan_sql_query",
+      "arguments": {
+        "environment": "dev",
+        "sql": "SELECT device_name AS device_name FROM public.synthetic_device",
+        "limit": 2
+      },
+      "response": {
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "environment": "dev",
+        "sql": "SELECT device_name AS device_name FROM public.synthetic_device",
+        "limit": 2,
+        "status": "pending",
+        "server_time": "2026-11-15T12:00:00Z",
+        "expires_at": "2026-11-15T12:05:00Z",
+        "remaining_seconds": 300
+      }
+    },
+    {
+      "server": "gateway",
+      "tool": "get_sql_query_plan",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111"
+      },
+      "response": {
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "environment": "dev",
+        "sql": "SELECT device_name AS device_name FROM public.synthetic_device",
+        "limit": 2,
+        "status": "pending",
+        "server_time": "2026-11-15T12:00:00Z",
+        "expires_at": "2026-11-15T12:05:00Z",
+        "remaining_seconds": 300,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_sql_query_plan",
+            "backend": "gateway",
+            "form": null,
+            "entry_id": null,
+            "field_id": null,
+            "view_id": null,
+            "schema_name": null,
+            "object_name": null,
+            "plan_id": "11111111111111111111111111111111",
+            "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "server": "gateway",
+      "tool": "execute_sql_query",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "response": {
+        "environment": "dev",
+        "columns": [
+          "device_name"
+        ],
+        "rows": [
+          {
+            "device_name": "synthetic-device-1"
+          },
+          {
+            "device_name": "synthetic-device-2"
+          }
+        ],
+        "row_count": 2,
+        "limit": 2,
+        "truncated": true,
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "execute_sql_query",
+            "backend": "arapi",
+            "form": null,
+            "entry_id": null,
+            "field_id": null,
+            "view_id": null,
+            "schema_name": null,
+            "object_name": null,
+            "plan_id": "11111111111111111111111111111111",
+            "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "synthetic enum",
+        "project_id": "synthetic-alpha",
+        "source_scope": "project",
+        "product": "synthetic-product",
+        "version": "1.0",
+        "top_k": 2
+      },
+      "response": {
+        "query": "synthetic enum",
+        "context": {
+          "project_id": "synthetic-alpha",
+          "project_source": "explicit",
+          "product": "synthetic-product",
+          "version": "1.0",
+          "version_source": "explicit"
+        },
+        "results": [
+          {
+            "rank": 1,
+            "chunk_id": "synthetic-alpha-chunk-1",
+            "document_id": "synthetic-alpha-doc-1",
+            "source_scope": "project",
+            "project_id": "synthetic-alpha",
+            "title": "Fictional guide",
+            "document_type": "procedure",
+            "product_ids": [
+              "synthetic-product"
+            ],
+            "versions": [
+              "1.0"
+            ],
+            "heading_path": [
+              "Status"
+            ],
+            "text": "Entirely synthetic content: verify the status label.",
+            "source_path": "synthetic-alpha/guide.md",
+            "source_url": null,
+            "match": {
+              "lexical": true,
+              "semantic": false,
+              "exact_terms": [
+                "enum"
+              ],
+              "reranked": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "server": "knowledge",
+      "tool": "get_section",
+      "arguments": {
+        "chunk_id": "synthetic-alpha-chunk-1",
+        "project_id": "synthetic-alpha",
+        "context_before": 0,
+        "context_after": 0
+      },
+      "response": {
+        "document_id": "synthetic-alpha-doc-1",
+        "title": "Fictional guide",
+        "selected_chunk_id": "synthetic-alpha-chunk-1",
+        "chunks": [
+          {
+            "chunk_id": "synthetic-alpha-chunk-1",
+            "position": 0,
+            "heading_path": [
+              "Status"
+            ],
+            "text": "Entirely synthetic content."
+          }
+        ]
+      }
+    }
+  ]
+}

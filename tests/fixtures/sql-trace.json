@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "actual_execution": false,
+  "profile": "sql-investigation",
+  "context": {
+    "environment": "dev",
+    "authorized_environment": "dev",
+    "project_id": "synthetic-alpha",
+    "authorized_project_id": "synthetic-alpha",
+    "ar_admin": true,
+    "sql_policy_allowed": true,
+    "selected_form": null
+  },
+  "events": [
+    {
+      "kind": "recorded_call",
+      "id": "D1",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_database_objects",
+      "arguments": {
+        "environment": "dev",
+        "schema": "public",
+        "name_contains": "synthetic_device",
+        "include_system": false,
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "objects": [
+          {
+            "schema_name": "public",
+            "name": "synthetic_device",
+            "kind": "table"
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "truncated": false,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_database_objects",
+            "backend": "arapi",
+            "schema_name": "public"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "D2",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "list_database_columns",
+      "arguments": {
+        "environment": "dev",
+        "schema": "public",
+        "object_name": "synthetic_device",
+        "offset": 0,
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "schema_name": "public",
+        "object_name": "synthetic_device",
+        "columns": [
+          {
+            "name": "device_id",
+            "data_type": "text",
+            "nullable": false,
+            "position": 1
+          },
+          {
+            "name": "status_code",
+            "data_type": "integer",
+            "nullable": true,
+            "position": 2
+          }
+        ],
+        "offset": 0,
+        "limit": 2,
+        "truncated": false,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "list_database_columns",
+            "backend": "arapi",
+            "schema_name": "public",
+            "object_name": "synthetic_device"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "D3",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "describe_database_object",
+      "arguments": {
+        "environment": "dev",
+        "schema": "public",
+        "object_name": "synthetic_device"
+      },
+      "response": {
+        "environment": "dev",
+        "object": {
+          "schema_name": "public",
+          "name": "synthetic_device",
+          "kind": "table"
+        },
+        "columns": [
+          {
+            "name": "device_id",
+            "data_type": "text",
+            "nullable": false,
+            "position": 1
+          },
+          {
+            "name": "status_code",
+            "data_type": "integer",
+            "nullable": true,
+            "position": 2
+          }
+        ],
+        "truncated": false,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "describe_database_object",
+            "backend": "arapi",
+            "schema_name": "public",
+            "object_name": "synthetic_device"
+          },
+          "read_at": "2026-11-15T12:00:00Z",
+          "data_read_at": "2026-11-15T12:00:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "P1",
+      "turn": 1,
+      "server": "gateway",
+      "tool": "plan_sql_query",
+      "arguments": {
+        "environment": "dev",
+        "sql": "SELECT device_id AS device_id, status_code AS status_code FROM public.synthetic_device WHERE status_code = 90",
+        "limit": 2
+      },
+      "response": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sql": "SELECT device_id AS device_id, status_code AS status_code FROM public.synthetic_device WHERE status_code = 90",
+        "limit": 2,
+        "status": "pending",
+        "server_time": "2026-11-15T12:00:00Z",
+        "expires_at": "2026-11-15T12:05:00Z",
+        "remaining_seconds": 300
+      }
+    },
+    {
+      "kind": "display",
+      "turn": 1,
+      "plan": {
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "environment": "dev",
+        "sql": "SELECT device_id AS device_id, status_code AS status_code FROM public.synthetic_device WHERE status_code = 90",
+        "limit": 2,
+        "expires_at": "2026-11-15T12:05:00Z",
+        "status": "pending",
+        "server_time": "2026-11-15T12:00:00Z",
+        "remaining_seconds": 300
+      }
+    },
+    {
+      "kind": "approval",
+      "turn": 2,
+      "actor": "human",
+      "decision": "approve",
+      "plan": {
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sql": "SELECT device_id AS device_id, status_code AS status_code FROM public.synthetic_device WHERE status_code = 90",
+        "limit": 2,
+        "environment": "dev",
+        "expires_at": "2026-11-15T12:05:00Z"
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "P2",
+      "turn": 2,
+      "server": "gateway",
+      "tool": "get_sql_query_plan",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111"
+      },
+      "response": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sql": "SELECT device_id AS device_id, status_code AS status_code FROM public.synthetic_device WHERE status_code = 90",
+        "limit": 2,
+        "status": "pending",
+        "server_time": "2026-11-15T12:01:00Z",
+        "expires_at": "2026-11-15T12:05:00Z",
+        "remaining_seconds": 240,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "get_sql_query_plan",
+            "backend": "gateway",
+            "plan_id": "11111111111111111111111111111111",
+            "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "read_at": "2026-11-15T12:01:00Z",
+          "data_read_at": "2026-11-15T12:01:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recorded_call",
+      "id": "P3",
+      "turn": 2,
+      "server": "gateway",
+      "tool": "execute_sql_query",
+      "arguments": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "response": {
+        "environment": "dev",
+        "plan_id": "11111111111111111111111111111111",
+        "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "columns": [
+          "device_id",
+          "status_code"
+        ],
+        "rows": [
+          {
+            "device_id": "synthetic-1",
+            "status_code": 90
+          },
+          {
+            "device_id": "synthetic-2",
+            "status_code": 90
+          }
+        ],
+        "row_count": 2,
+        "limit": 2,
+        "truncated": true,
+        "provenance": {
+          "schema_version": 1,
+          "environment": "dev",
+          "source": {
+            "operation": "execute_sql_query",
+            "backend": "arapi",
+            "plan_id": "11111111111111111111111111111111",
+            "plan_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "read_at": "2026-11-15T12:01:00Z",
+          "data_read_at": "2026-11-15T12:01:00Z",
+          "cached": false,
+          "cache_reads": [],
+          "policy_versions": {
+            "dev": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    }
+  ]
+}

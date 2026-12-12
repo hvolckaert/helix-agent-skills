@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "target": "dev",
+  "prior_gateway_observation": {"Job Name": "Linen Import", "Job ID": "job-linen", "Batch ID": "0037", "Carte Object ID": "carte-amber", "Channel ID": null, "data_read_at": "2032-05-10T12:03:10Z"},
+  "configured_entry": {"alias": "Process bolts", "transformation": "Fold Linen", "trans_id": "linen-v1"},
+  "sample_window": ["2032-05-10T12:03:08Z", "2032-05-10T12:03:12Z"],
+  "field_one": {"UDM:JobEntryLog": "Entry Row", "UDM:StepLog": "Step Row", "UDM:LoggingChannelLog": "Channel Row", "UDM:StepPerformanceLog": "Sample Row"},
+  "forms": {
+    "UDM:JobEntryLog": [
+      {"Entry Row": "start", "Job Name": "Linen Import", "Job ID": "job-linen", "Job Entry Name": "START", "Carte Object ID": "carte-amber", "Batch ID": "0042", "Channel ID": "start-channel", "Log Date": "2032-05-10T12:03:50Z"},
+      {"Entry Row": "invoke", "Job Name": "Linen Import", "Job ID": "job-linen", "Job Entry Name": "Process bolts", "Carte Object ID": "carte-amber", "Batch ID": "0042", "Channel ID": "entry-channel", "Log Date": "2032-05-10T12:03:50Z"},
+      {"Entry Row": "later", "Job Name": "Linen Import", "Job ID": "job-linen", "Job Entry Name": "Process bolts", "Carte Object ID": "carte-blue", "Batch ID": "0053", "Channel ID": "later-entry", "Log Date": "2032-05-10T12:08:54Z"}
+    ],
+    "UDM:StepLog": [
+      {"Step Row": "folded", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 0, "Channel ID": "step-amber", "Log Date": "2032-05-10T12:03:50Z", "Lines Written": 48, "Errors": 0},
+      {"Step Row": "parallel", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 1, "Channel ID": "other-copy", "Log Date": "2032-05-10T12:03:50Z", "Lines Written": 50, "Errors": 0},
+      {"Step Row": "later", "Carte Object ID": "carte-blue", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0087", "Step Name": "Fold", "CopyNr": 0, "Channel ID": "step-blue", "Log Date": "2032-05-10T12:08:54Z", "Lines Written": 72, "Errors": 0}
+    ],
+    "UDM:LoggingChannelLog": [
+      {"Channel Row": "fold-edge", "Channel ID": "step-amber", "Parent Channel ID": "trans-amber", "Batch ID": "0081", "Logging Object Type": "STEP", "Object Name": "Fold", "Object ID": "fold-step", "Object Copy": "0", "Log Date": "2032-05-10T12:03:50Z"},
+      {"Channel Row": "trans-edge", "Channel ID": "trans-amber", "Parent Channel ID": "unrecorded-parent", "Batch ID": "0081", "Logging Object Type": "TRANS", "Object Name": "Fold Linen", "Object ID": "linen-v1", "Object Copy": null, "Log Date": "2032-05-10T12:03:50Z"},
+      {"Channel Row": "later-step", "Channel ID": "step-blue", "Parent Channel ID": "trans-blue", "Batch ID": "0087", "Logging Object Type": "STEP", "Object Name": "Fold", "Object ID": "fold-step", "Object Copy": "0", "Log Date": "2032-05-10T12:08:54Z"},
+      {"Channel Row": "later-trans", "Channel ID": "trans-blue", "Parent Channel ID": "other-parent", "Batch ID": "0087", "Logging Object Type": "TRANS", "Object Name": "Fold Linen", "Object ID": "linen-v1", "Object Copy": null, "Log Date": "2032-05-10T12:08:54Z"}
+    ],
+    "UDM:StepPerformanceLog": [
+      {"Sample Row": "first", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 9, "Log Date": "2032-05-10T12:03:08Z", "Lines Written": 2},
+      {"Sample Row": "middle", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 10, "Log Date": "2032-05-10T12:03:10Z", "Lines Written": 6},
+      {"Sample Row": "last", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 11, "Log Date": "2032-05-10T12:03:12Z", "Lines Written": 2},
+      {"Sample Row": "other-run", "Carte Object ID": "carte-blue", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 10, "Log Date": "2032-05-10T12:03:10Z", "Lines Written": 56},
+      {"Sample Row": "wrong-batch", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0042", "Step Name": "Fold", "CopyNr": 0, "Sequence Nr": 10, "Log Date": "2032-05-10T12:03:10Z", "Lines Written": 60},
+      {"Sample Row": "wrong-copy", "Carte Object ID": "carte-amber", "Trans Name": "Fold Linen", "Trans ID": "linen-v1", "Batch ID": "0081", "Step Name": "Fold", "CopyNr": 1, "Sequence Nr": 10, "Log Date": "2032-05-10T12:03:10Z", "Lines Written": 40}
+    ]
+  }
+}

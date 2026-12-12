@@ -1,0 +1,21 @@
+{
+  "exact_ci": {
+    "environment": "<target>", "form": "<form>",
+    "qualification": "'<dataset field>' = <dataset literal> AND '<class field>' = <class literal> AND '<instance field>' = <instance literal>",
+    "fields": ["<row field>", "<dataset field>", "<class field>", "<instance field>"],
+    "limit": 2, "offset": 0
+  },
+  "attributes": {
+    "environment": "<target>", "form": "<attributes form>",
+    "qualification": "<verified join predicate>",
+    "fields": ["<row field>", "<lifecycle field>"],
+    "limit": 2, "offset": 0
+  },
+  "distinct_page": {
+    "environment": "<target>", "form": "<asset form>",
+    "qualification": "<count qualification>",
+    "fields": ["<row field>", "<dataset field>", "<class field>", "<instance field>"],
+    "sort": [{"field": "<row field>", "direction": "asc"}],
+    "limit": 10, "offset": 0
+  }
+}

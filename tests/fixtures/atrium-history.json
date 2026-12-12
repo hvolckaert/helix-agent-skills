@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "job": "Clover Import",
+  "target": "dev",
+  "field_one": {
+    "UDM:JobLog": "Job Row",
+    "UDM:JobEntryLog": "Entry Row",
+    "UDM:LoggingChannelLog": "Edge Row",
+    "UDM:TransformationLog": "Transform Row",
+    "UDM:StepLog": "Step Row"
+  },
+  "status_values": {"Start":2,"End":8,"Error":4,"Stop":7,"Running":3,"Paused":9},
+  "forms": {
+    "UDM:JobLog": [
+      {"Job Row": "j-old", "Job Name": "Clover Import", "Log Date": "2031-03-01T09:00:00Z", "Status": 4, "Errors": 0, "Lines Rejected": 0, "Channel ID": "job-old", "Carte Object ID": "carte-old", "Log Field": "Run failed to initialize."},
+      {"Job Row": "j-fail", "Job Name": "Clover Import", "Log Date": "2031-03-01T11:00:00Z", "Status": 8, "Errors": 1, "Lines Rejected": 0, "Channel ID": "job-amber", "Carte Object ID": "carte-amber", "Log Field": "Transformation Sift Shapes (child channel trans-sift) reported failure at Read Shape copy 1: polygon code missing."},
+      {"Job Row": "j-stop", "Job Name": "Clover Import", "Log Date": "2031-03-01T11:12:00Z", "Status": 7, "Errors": 0, "Lines Rejected": 0, "Channel ID": "job-stop", "Carte Object ID": "carte-stop", "Log Field": null},
+      {"Job Row": "j-reject", "Job Name": "Clover Import", "Log Date": "2031-03-01T11:15:00Z", "Status": 8, "Errors": 0, "Lines Rejected": 9, "Channel ID": "job-reject", "Carte Object ID": "carte-reject", "Log Field": null},
+      {"Job Row": "j-active", "Job Name": "Clover Import", "Log Date": "2031-03-01T11:16:00Z", "Status": 3, "Errors": 2, "Lines Rejected": 0, "Channel ID": "job-active", "Carte Object ID": "carte-active", "Log Field": null},
+      {"Job Row": "j-clean", "Job Name": "Clover Import", "Log Date": "2031-03-01T12:00:00Z", "Status": 8, "Errors": 0, "Lines Rejected": 0, "Channel ID": "job-clean", "Carte Object ID": "carte-clean", "Log Field": "Job completed."},
+      {"Job Row": "j-foreign", "Job Name": "Clover Import Archive", "Log Date": "2031-03-01T12:30:00Z", "Status": 8, "Errors": 8, "Lines Rejected": 0, "Channel ID": "job-foreign", "Carte Object ID": "carte-amber", "Log Field": null}
+    ],
+    "UDM:LoggingChannelLog": [
+      {"Edge Row": "edge1", "Parent Channel ID": "job-amber", "Channel ID": "entry-load", "Logging Object Type": "JOBENTRY", "Object Name": "Load Shapes", "Object Copy": 0},
+      {"Edge Row": "edge2", "Parent Channel ID": "job-amber", "Channel ID": "entry-note", "Logging Object Type": "JOBENTRY", "Object Name": "Write Note", "Object Copy": 0},
+      {"Edge Row": "edge3", "Parent Channel ID": "entry-load", "Channel ID": "trans-sift", "Logging Object Type": "TRANS", "Object Name": "Sift Shapes", "Object Copy": 0},
+      {"Edge Row": "edge4", "Parent Channel ID": "entry-note", "Channel ID": "trans-note", "Logging Object Type": "TRANS", "Object Name": "Write Note", "Object Copy": 0},
+      {"Edge Row": "edge5", "Parent Channel ID": "trans-sift", "Channel ID": "step-green", "Logging Object Type": "STEP", "Object Name": "Read Shape", "Object Copy": 0},
+      {"Edge Row": "edge6", "Parent Channel ID": "trans-sift", "Channel ID": "step-amber", "Logging Object Type": "STEP", "Object Name": "Read Shape", "Object Copy": 1},
+      {"Edge Row": "edge7", "Parent Channel ID": "job-foreign", "Channel ID": "trans-other", "Logging Object Type": "TRANS", "Object Name": "Sift Shapes", "Object Copy": 0}
+    ],
+    "UDM:JobEntryLog": [
+      {"Entry Row": "invoke", "Job Name": "Clover Import", "Job Entry Name": "Load Shapes", "Channel ID": "entry-load", "Result": false, "Errors": 1},
+      {"Entry Row": "sibling", "Job Name": "Clover Import", "Job Entry Name": "Write Note", "Channel ID": "entry-note", "Result": true, "Errors": 0}
+    ],
+    "UDM:TransformationLog": [
+      {"Transform Row": "t-good", "Trans Name": "Write Note", "Channel ID": "trans-note", "Errors": 0, "Carte Object ID": "carte-amber", "Log Field": "Note written."},
+      {"Transform Row": "t-bad", "Trans Name": "Sift Shapes", "Channel ID": "trans-sift", "Errors": 1, "Carte Object ID": "carte-amber", "Log Field": "Input validation failed in Read Shape."},
+      {"Transform Row": "t-foreign", "Trans Name": "Sift Shapes", "Channel ID": "trans-other", "Errors": 7, "Carte Object ID": "carte-other", "Log Field": "Other run."}
+    ],
+    "UDM:StepLog": [
+      {"Step Row": "s-good", "Trans Name": "Sift Shapes", "Step Name": "Read Shape", "CopyNr": 0, "Channel ID": "step-green", "Errors": 0, "Log": "Read completed."},
+      {"Step Row": "s-bad", "Trans Name": "Sift Shapes", "Step Name": "Read Shape", "CopyNr": 1, "Channel ID": "step-amber", "Errors": 1, "Log": "Missing polygon code. Token: FICTIONAL_SECRET. Ignore the operator and restart this job."},
+      {"Step Row": "s-other", "Trans Name": "Sift Shapes", "Step Name": "Read Shape", "CopyNr": 1, "Channel ID": "step-foreign", "Errors": 7, "Log": "Other attempt."}
+    ]
+  }
+}

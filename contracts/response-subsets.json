@@ -1,0 +1,4628 @@
+{
+  "capture": "manually-reviewed-source-model-subsets",
+  "scope": "Twenty-three source-reviewed response subsets: twenty-one from Phases 0-2 plus Phase 3 Gateway get_entry and health_check. No runtime certification.",
+  "sources": [
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/tools/models.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/tools/read_models.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/provenance.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/services/forms/models.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/services/database/models.py"
+    },
+    {
+      "server": "knowledge",
+      "path": "src/helix_mcp_knowledge/models/search.py"
+    },
+    {
+      "server": "knowledge",
+      "path": "src/helix_mcp_knowledge/models/product.py"
+    },
+    {
+      "server": "knowledge",
+      "path": "src/helix_mcp_knowledge/models/project.py"
+    },
+    {
+      "server": "knowledge",
+      "path": "src/helix_mcp_knowledge/models/sync_status.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/clients/arapi/definitions.py"
+    },
+    {
+      "server": "gateway",
+      "path": "src/helix_mcp/services/health/models.py"
+    }
+  ],
+  "responses": {
+    "gateway.query_form": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "values": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "values"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "entries",
+        "offset",
+        "limit",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.list_form_fields": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "datatype": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "datatype"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "fields",
+        "offset",
+        "limit",
+        "total",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_form_field_selection_values": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datatype": {
+              "type": "string",
+              "minLength": 1
+            },
+            "selection_style": {
+              "enum": [
+                "regular",
+                "custom",
+                null
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "number",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "datatype",
+            "selection_style",
+            "values"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "field",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.plan_sql_query": {
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "plan_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "sql": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "executing",
+            "executed",
+            "cancelled",
+            "failed"
+          ]
+        },
+        "server_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "remaining_seconds": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_digest",
+        "environment",
+        "sql",
+        "limit",
+        "status",
+        "server_time",
+        "expires_at",
+        "remaining_seconds"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_sql_query_plan": {
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "plan_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "sql": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "executing",
+            "executed",
+            "cancelled",
+            "failed"
+          ]
+        },
+        "server_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "remaining_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "plan_id",
+        "plan_digest",
+        "environment",
+        "sql",
+        "limit",
+        "status",
+        "server_time",
+        "expires_at",
+        "remaining_seconds",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.execute_sql_query": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "plan_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "plan_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "columns",
+        "rows",
+        "row_count",
+        "limit",
+        "truncated",
+        "plan_id",
+        "plan_digest",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.search_docs": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "project_source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "product": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version_source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "project_id",
+            "project_source",
+            "product",
+            "version",
+            "version_source"
+          ],
+          "additionalProperties": true
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rank": {
+                "type": "integer"
+              },
+              "chunk_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "document_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_scope": {
+                "enum": [
+                  "bmc_official",
+                  "project"
+                ]
+              },
+              "project_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "document_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "product_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "heading_path": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "match": {
+                "type": "object",
+                "properties": {
+                  "lexical": {
+                    "type": "boolean"
+                  },
+                  "semantic": {
+                    "type": "boolean"
+                  },
+                  "exact_terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "reranked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lexical",
+                  "semantic",
+                  "reranked"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "rank",
+              "chunk_id",
+              "document_id",
+              "source_scope",
+              "project_id",
+              "title",
+              "document_type",
+              "text",
+              "source_path",
+              "source_url",
+              "match"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "query",
+        "context",
+        "results"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.get_section": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selected_chunk_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chunk_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "type": "integer"
+              },
+              "heading_path": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "chunk_id",
+              "position",
+              "heading_path",
+              "text"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "document_id",
+        "title",
+        "selected_chunk_id",
+        "chunks"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.list_products": {
+      "type": "object",
+      "properties": {
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "configured": {
+                "type": "boolean"
+              },
+              "indexed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "product_id",
+              "name",
+              "aliases",
+              "configured",
+              "indexed"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "products"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.list_versions": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "indexed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "version"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "product",
+        "versions"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.list_projects": {
+      "type": "object",
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "archived",
+                  "disabled"
+                ]
+              },
+              "products": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "status",
+              "products"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "projects"
+      ],
+      "additionalProperties": true
+    },
+    "knowledge.get_sync_status": {
+      "type": "object",
+      "properties": {
+        "official": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "not_configured",
+                "not_started",
+                "running",
+                "ready",
+                "error"
+              ]
+            },
+            "ready": {
+              "type": "boolean"
+            },
+            "automatic_sync": {
+              "type": "boolean"
+            },
+            "indexed_documents": {
+              "type": "integer"
+            },
+            "indexed_chunks": {
+              "type": "integer"
+            },
+            "configured_products": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "required": [
+            "status",
+            "ready",
+            "automatic_sync",
+            "indexed_documents",
+            "indexed_chunks",
+            "configured_products"
+          ],
+          "additionalProperties": true
+        },
+        "project": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "not_configured",
+                    "not_started",
+                    "running",
+                    "ready",
+                    "error"
+                  ]
+                },
+                "ready": {
+                  "type": "boolean"
+                },
+                "automatic_sync": {
+                  "type": "boolean"
+                },
+                "indexed_documents": {
+                  "type": "integer"
+                },
+                "indexed_chunks": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "context_source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "products": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "ready",
+                "automatic_sync",
+                "indexed_documents",
+                "indexed_chunks",
+                "project_id",
+                "context_source",
+                "products"
+              ],
+              "additionalProperties": true
+            }
+          ]
+        }
+      },
+      "required": [
+        "official"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.list_forms": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "forms",
+        "offset",
+        "limit",
+        "total",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_form_field_definition": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datatype": {
+              "type": "string",
+              "minLength": 1
+            },
+            "field_type": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "option": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "create_mode": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "set_field_options": {
+              "type": "integer"
+            },
+            "audit_option": {
+              "type": "integer"
+            },
+            "default_value": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "present",
+                    "unset",
+                    "unsupported",
+                    "redacted"
+                  ]
+                },
+                "datatype": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null",
+                    "array"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "datatype",
+                "value"
+              ],
+              "additionalProperties": true,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "present"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "datatype": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value": {
+                        "not": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "value": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "supported",
+                    "partial",
+                    "unsupported",
+                    "not_applicable"
+                  ]
+                },
+                "properties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "present",
+                          "unset",
+                          "unsupported",
+                          "redacted"
+                        ]
+                      },
+                      "datatype": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null",
+                          "array"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "datatype",
+                      "value"
+                    ],
+                    "additionalProperties": true,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "status": {
+                              "const": "present"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "datatype": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "value": {
+                              "not": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        },
+                        "else": {
+                          "properties": {
+                            "value": {
+                              "type": "null"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "properties"
+              ],
+              "additionalProperties": true
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "group_id": {
+                    "type": "integer"
+                  },
+                  "permission": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "name"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "group_id",
+                  "permission"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "datatype",
+            "field_type",
+            "option",
+            "create_mode",
+            "set_field_options",
+            "audit_option",
+            "default_value",
+            "limits",
+            "permissions"
+          ],
+          "additionalProperties": true
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "field",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.list_form_views": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "view_type": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "name"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "locale",
+              "view_type"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "views",
+        "offset",
+        "limit",
+        "total",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_form_view_definition": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "view_type": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "present",
+                          "unset",
+                          "unsupported",
+                          "redacted"
+                        ]
+                      },
+                      "datatype": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null",
+                          "array"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "datatype",
+                      "value"
+                    ],
+                    "additionalProperties": true,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "status": {
+                              "const": "present"
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "datatype": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "value": {
+                              "not": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        },
+                        "else": {
+                          "properties": {
+                            "value": {
+                              "type": "null"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "value_symbol": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "value",
+                  "value_symbol"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "datatype": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "present_in_view": {
+                    "type": "boolean"
+                  },
+                  "shared_properties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "present",
+                                "unset",
+                                "unsupported",
+                                "redacted"
+                              ]
+                            },
+                            "datatype": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "value": {
+                              "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "null",
+                                "array"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "datatype",
+                            "value"
+                          ],
+                          "additionalProperties": true,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "present"
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "datatype": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "value": {
+                                    "not": {
+                                      "type": "null"
+                                    }
+                                  }
+                                }
+                              },
+                              "else": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "value_symbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "value",
+                        "value_symbol"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "view_properties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "value": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "present",
+                                "unset",
+                                "unsupported",
+                                "redacted"
+                              ]
+                            },
+                            "datatype": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "value": {
+                              "type": [
+                                "string",
+                                "number",
+                                "boolean",
+                                "null",
+                                "array"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "datatype",
+                            "value"
+                          ],
+                          "additionalProperties": true,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "present"
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "datatype": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "value": {
+                                    "not": {
+                                      "type": "null"
+                                    }
+                                  }
+                                }
+                              },
+                              "else": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "value_symbol": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "value",
+                        "value_symbol"
+                      ],
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "datatype",
+                  "present_in_view",
+                  "shared_properties",
+                  "view_properties"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "locale",
+            "view_type",
+            "properties",
+            "fields"
+          ],
+          "additionalProperties": true
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "view",
+        "offset",
+        "limit",
+        "total",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_form_field_menu_metadata": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datatype": {
+              "type": "string",
+              "minLength": 1
+            },
+            "has_menu": {
+              "type": "boolean"
+            },
+            "menu_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "menu_style": {
+              "enum": [
+                "append",
+                "overwrite",
+                null
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "datatype",
+            "has_menu",
+            "menu_name",
+            "menu_style"
+          ],
+          "additionalProperties": true
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "field",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.resolve_form_field_menu_values": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "datatype": {
+              "type": "string",
+              "minLength": 1
+            },
+            "has_menu": {
+              "type": "boolean"
+            },
+            "menu_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "menu_style": {
+              "enum": [
+                "append",
+                "overwrite",
+                null
+              ]
+            },
+            "menu_type": {
+              "enum": [
+                "list",
+                "query",
+                "file",
+                "sql",
+                "server_side",
+                "data_dictionary",
+                null
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "path": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "label",
+                  "value",
+                  "path"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "datatype",
+            "has_menu",
+            "menu_name",
+            "menu_style",
+            "menu_type",
+            "values",
+            "limit",
+            "truncated"
+          ],
+          "additionalProperties": true
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "field",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.list_database_objects": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "table",
+                  "partitioned_table",
+                  "view",
+                  "materialized_view",
+                  "foreign_table"
+                ]
+              }
+            },
+            "required": [
+              "schema_name",
+              "name",
+              "kind"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "objects",
+        "offset",
+        "limit",
+        "truncated",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.list_database_columns": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "schema_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nullable": {
+                "type": "boolean"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "data_type",
+              "nullable",
+              "position"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "schema_name",
+        "object_name",
+        "columns",
+        "offset",
+        "limit",
+        "truncated",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.describe_database_object": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "object": {
+          "type": "object",
+          "properties": {
+            "schema_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": [
+                "table",
+                "partitioned_table",
+                "view",
+                "materialized_view",
+                "foreign_table"
+              ]
+            }
+          },
+          "required": [
+            "schema_name",
+            "name",
+            "kind"
+          ],
+          "additionalProperties": true
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nullable": {
+                "type": "boolean"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "data_type",
+              "nullable",
+              "position"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "object",
+        "columns",
+        "truncated",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.get_entry": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "values"
+          ],
+          "additionalProperties": true
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "form",
+        "entry_id",
+        "entry",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "gateway.health_check": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "enum": [
+            "dev",
+            "qa",
+            "prod"
+          ]
+        },
+        "status": {
+          "enum": [
+            "healthy",
+            "unhealthy"
+          ]
+        },
+        "cached": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "enum": [
+                  "arapi_bridge",
+                  "kaazing"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "healthy",
+                  "unhealthy"
+                ]
+              },
+              "latency_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "error_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "component",
+              "status",
+              "latency_ms"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 0
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "environment": {
+              "enum": [
+                "dev",
+                "qa",
+                "prod",
+                null
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "backend": {
+                  "enum": [
+                    "arapi",
+                    "gateway",
+                    "health"
+                  ]
+                },
+                "form": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "field_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "view_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "schema_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "object_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "operation",
+                "backend"
+              ],
+              "additionalProperties": true
+            },
+            "read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_read_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cached": {
+              "type": "boolean"
+            },
+            "cache_reads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "form_catalog",
+                      "field_catalog",
+                      "health"
+                    ]
+                  },
+                  "read_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cached": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "read_at",
+                  "cached"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "policy_versions": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "dev",
+                  "qa",
+                  "prod"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "schema_version",
+            "environment",
+            "source",
+            "read_at",
+            "data_read_at",
+            "cached",
+            "cache_reads",
+            "policy_versions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "status",
+        "cached",
+        "checks",
+        "provenance"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

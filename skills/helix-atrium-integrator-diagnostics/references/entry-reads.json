@@ -1,0 +1,34 @@
+{
+  "job_attempt_identity": {
+    "environment": "<target>", "form": "UDM:JobLog", "entry_id": "<job row>",
+    "fields": ["Job ID", "Job Name", "Channel ID", "Carte Object ID", "Log Date", "Start Date", "End Date"]
+  },
+  "invocation_attributes": {
+    "environment": "<target>", "form": "UDM:Repository:JobEntryAttribute", "entry_id": "<attribute row>",
+    "fields": ["Job ID", "JobEntry ID", "Name", "Attributes String"]
+  },
+  "matched_transformation_log": {
+    "environment": "<target>", "form": "UDM:TransformationLog", "entry_id": "<transformation row>",
+    "fields": ["Trans Name", "Trans ID", "Carte Object ID", "Channel ID", "Log Date"]
+  },
+  "selected_job": {
+    "environment": "<target>", "form": "UDM:JobLog", "entry_id": "<job row>",
+    "fields": ["Job Name", "Log Date", "Status", "Errors", "Lines Rejected", "Channel ID"]
+  },
+  "job_corroboration": {
+    "environment": "<target>", "form": "UDM:JobLog", "entry_id": "<job row>",
+    "fields": ["Job Name", "Channel ID", "Carte Object ID", "Log Field"]
+  },
+  "transformation_detail": {
+    "environment": "<target>", "form": "UDM:TransformationLog", "entry_id": "<transformation row>",
+    "fields": ["Trans Name", "Channel ID", "Errors", "Log Field"]
+  },
+  "performance_attempt": {
+    "environment": "<target>", "form": "UDM:TransformationLog", "entry_id": "<transformation row>",
+    "fields": ["<row field>", "Trans Name", "Channel ID", "Trans ID", "Batch ID"]
+  },
+  "step_detail": {
+    "environment": "<target>", "form": "UDM:StepLog", "entry_id": "<step row>",
+    "fields": ["Trans Name", "Step Name", "CopyNr", "Channel ID", "Errors", "Log"]
+  }
+}

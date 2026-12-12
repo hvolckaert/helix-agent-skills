@@ -1,0 +1,931 @@
+{
+  "server": "gateway",
+  "tag": "v0.19.0",
+  "commit": "2a2259e273f2b6f0831e13fc1ca460627fdb0011",
+  "capture": "MCP tools/list on the release source in an offline server. OpenClaw 2026.7.1-2 separately materialized and fingerprinted these input contracts.",
+  "tools": {
+    "cmdb_get_instance": {
+      "input_schema": {
+        "type": "object",
+        "$defs": {
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          },
+          "InstanceReference": {
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "const": "BMC.CORE",
+                "title": "Namespace",
+                "type": "string"
+              },
+              "class_name": {
+                "enum": [
+                  "BMC_ComputerSystem",
+                  "BMC_Dependency"
+                ],
+                "title": "Class Name",
+                "type": "string"
+              },
+              "dataset_id": {
+                "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+                "title": "Dataset Id",
+                "type": "string"
+              },
+              "instance_id": {
+                "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                "title": "Instance Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "namespace",
+              "class_name",
+              "dataset_id",
+              "instance_id"
+            ],
+            "title": "InstanceReference",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "reference": {
+            "$ref": "#/$defs/InstanceReference"
+          },
+          "attributes": {
+            "items": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_. ]{0,254}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Attributes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "environment",
+          "reference",
+          "attributes"
+        ],
+        "title": "cmdb_get_instanceArguments"
+      },
+      "output_schema": {
+        "$defs": {
+          "CacheRead": {
+            "additionalProperties": false,
+            "description": "A consulted cache, including its original acquisition timestamp.",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "form_catalog",
+                  "field_catalog",
+                  "health"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "read_at": {
+                "format": "date-time",
+                "title": "Read At",
+                "type": "string"
+              },
+              "cached": {
+                "title": "Cached",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "read_at",
+              "cached"
+            ],
+            "title": "CacheRead",
+            "type": "object"
+          },
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          },
+          "InstanceReference": {
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "const": "BMC.CORE",
+                "title": "Namespace",
+                "type": "string"
+              },
+              "class_name": {
+                "enum": [
+                  "BMC_ComputerSystem",
+                  "BMC_Dependency"
+                ],
+                "title": "Class Name",
+                "type": "string"
+              },
+              "dataset_id": {
+                "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+                "title": "Dataset Id",
+                "type": "string"
+              },
+              "instance_id": {
+                "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                "title": "Instance Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "namespace",
+              "class_name",
+              "dataset_id",
+              "instance_id"
+            ],
+            "title": "InstanceReference",
+            "type": "object"
+          },
+          "ReadProvenance": {
+            "additionalProperties": false,
+            "description": "Gateway observations, not source modification times or signatures.",
+            "properties": {
+              "schema_version": {
+                "const": 1,
+                "default": 1,
+                "title": "Schema Version",
+                "type": "integer"
+              },
+              "environment": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Environment"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/ReadSource"
+              },
+              "read_at": {
+                "format": "date-time",
+                "title": "Read At",
+                "type": "string"
+              },
+              "data_read_at": {
+                "format": "date-time",
+                "title": "Data Read At",
+                "type": "string"
+              },
+              "cached": {
+                "title": "Cached",
+                "type": "boolean"
+              },
+              "cache_reads": {
+                "items": {
+                  "$ref": "#/$defs/CacheRead"
+                },
+                "title": "Cache Reads",
+                "type": "array"
+              },
+              "policy_versions": {
+                "additionalProperties": {
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "$ref": "#/$defs/Environment"
+                },
+                "title": "Policy Versions",
+                "type": "object"
+              }
+            },
+            "required": [
+              "environment",
+              "source",
+              "read_at",
+              "data_read_at",
+              "cached",
+              "cache_reads",
+              "policy_versions"
+            ],
+            "title": "ReadProvenance",
+            "type": "object"
+          },
+          "ReadSource": {
+            "additionalProperties": false,
+            "description": "Only identifiers already authorized and present in the result.",
+            "properties": {
+              "operation": {
+                "title": "Operation",
+                "type": "string"
+              },
+              "backend": {
+                "enum": [
+                  "arapi",
+                  "gateway",
+                  "health",
+                  "cmdb_sdk"
+                ],
+                "title": "Backend",
+                "type": "string"
+              },
+              "form": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Form"
+              },
+              "entry_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Entry Id"
+              },
+              "field_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Field Id"
+              },
+              "view_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "View Id"
+              },
+              "schema_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Schema Name"
+              },
+              "object_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Object Name"
+              },
+              "plan_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Plan Id"
+              },
+              "plan_digest": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Plan Digest"
+              }
+            },
+            "required": [
+              "operation",
+              "backend"
+            ],
+            "title": "ReadSource",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "provenance": {
+            "$ref": "#/$defs/ReadProvenance"
+          },
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "reference": {
+            "$ref": "#/$defs/InstanceReference"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "provenance",
+          "environment",
+          "reference",
+          "attributes"
+        ],
+        "title": "CmdbInstanceOutput",
+        "type": "object"
+      }
+    },
+    "cmdb_plan_create_ci": {
+      "input_schema": {
+        "type": "object",
+        "$defs": {
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          }
+        },
+        "properties": {
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "dataset_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "namespace": {
+            "const": "BMC.CORE",
+            "title": "Namespace",
+            "type": "string"
+          },
+          "class_name": {
+            "const": "BMC_ComputerSystem",
+            "title": "Class Name",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "dataset_id",
+          "namespace",
+          "class_name",
+          "attributes",
+          "reason"
+        ],
+        "title": "cmdb_plan_create_ciArguments"
+      },
+      "output_schema": {
+        "$defs": {
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          },
+          "WritePlanStatus": {
+            "enum": [
+              "pending",
+              "applying",
+              "applied",
+              "cancelled",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "WritePlanStatus",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Reviewable plan whose repr never includes business values.",
+        "properties": {
+          "plan_id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Plan Digest",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "create",
+              "update"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "create_backend": {
+            "anyOf": [
+              {
+                "const": "cmdb_sdk",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Create Backend"
+          },
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "form": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Form",
+            "type": "string"
+          },
+          "entry_id": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entry Id"
+          },
+          "instance_id": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Instance Id"
+          },
+          "current_values": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Current Values"
+          },
+          "proposed_values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Proposed Values",
+            "type": "object"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/WritePlanStatus"
+          }
+        },
+        "required": [
+          "plan_id",
+          "plan_digest",
+          "operation",
+          "environment",
+          "form",
+          "proposed_values",
+          "reason",
+          "expires_at",
+          "status"
+        ],
+        "title": "WritePlanResult",
+        "type": "object"
+      }
+    },
+    "cmdb_plan_create_relationship": {
+      "input_schema": {
+        "type": "object",
+        "$defs": {
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          },
+          "InstanceReference": {
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "const": "BMC.CORE",
+                "title": "Namespace",
+                "type": "string"
+              },
+              "class_name": {
+                "enum": [
+                  "BMC_ComputerSystem",
+                  "BMC_Dependency"
+                ],
+                "title": "Class Name",
+                "type": "string"
+              },
+              "dataset_id": {
+                "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+                "title": "Dataset Id",
+                "type": "string"
+              },
+              "instance_id": {
+                "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                "title": "Instance Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "namespace",
+              "class_name",
+              "dataset_id",
+              "instance_id"
+            ],
+            "title": "InstanceReference",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "dataset_id": {
+            "pattern": "^[A-Za-z0-9_.:-]{1,255}$",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "namespace": {
+            "const": "BMC.CORE",
+            "title": "Namespace",
+            "type": "string"
+          },
+          "class_name": {
+            "const": "BMC_Dependency",
+            "title": "Class Name",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/InstanceReference"
+          },
+          "destination": {
+            "$ref": "#/$defs/InstanceReference"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment",
+          "dataset_id",
+          "namespace",
+          "class_name",
+          "source",
+          "destination",
+          "attributes",
+          "reason"
+        ],
+        "title": "cmdb_plan_create_relationshipArguments"
+      },
+      "output_schema": {
+        "$defs": {
+          "Environment": {
+            "description": "Supported deployment environments.",
+            "enum": [
+              "dev",
+              "qa",
+              "prod"
+            ],
+            "title": "Environment",
+            "type": "string"
+          },
+          "WritePlanStatus": {
+            "enum": [
+              "pending",
+              "applying",
+              "applied",
+              "cancelled",
+              "failed",
+              "outcome_unknown"
+            ],
+            "title": "WritePlanStatus",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Reviewable plan whose repr never includes business values.",
+        "properties": {
+          "plan_id": {
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Plan Digest",
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "create",
+              "update"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "create_backend": {
+            "anyOf": [
+              {
+                "const": "cmdb_sdk",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Create Backend"
+          },
+          "environment": {
+            "$ref": "#/$defs/Environment"
+          },
+          "form": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Form",
+            "type": "string"
+          },
+          "entry_id": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entry Id"
+          },
+          "instance_id": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Instance Id"
+          },
+          "current_values": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Current Values"
+          },
+          "proposed_values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Proposed Values",
+            "type": "object"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/$defs/WritePlanStatus"
+          }
+        },
+        "required": [
+          "plan_id",
+          "plan_digest",
+          "operation",
+          "environment",
+          "form",
+          "proposed_values",
+          "reason",
+          "expires_at",
+          "status"
+        ],
+        "title": "WritePlanResult",
+        "type": "object"
+      }
+    }
+  }
+}
