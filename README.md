@@ -35,6 +35,8 @@ Gateway enforces the target, account permissions and policies. For SQL and write
 
 ## Evidence and limits
 
+Gateway 0.20.0 supports clearing one optional CHAR field with JSON `null` in a supervised update. See the [Gateway compatibility matrix and DEV test](docs/compatibility.md) for the approval and verification steps.
+
 The procedures look at the authorized records and documentation available to your agent. For example, Atrium Integrator can attribute recorded step throughput to a job through its child transformation. Confirming which step and copy are active at a particular moment also requires a matching live status row. The procedure reports missing evidence when that row is unavailable.
 
 ## Validate locally
@@ -48,6 +50,8 @@ python3 -m venv .venv
 ```
 
 On Windows use `.venv\Scripts\python.exe`. The suite checks skill format, contracts, approval boundaries and fictional evidence. These tests use local fixtures and do not contact Helix.
+
+Each skill's `tests/cases.json` must match the skill directory, set `synthetic` to `true` and cover positive, negative and security cases. Both `prompt` and `expected` must be nonblank strings. Run `python -m scripts.validate_skills` for the entire library or append one skill directory. Errors identify the file, zero-based row and field without printing the scenario text.
 
 ## Distribution
 

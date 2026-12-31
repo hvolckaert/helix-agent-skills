@@ -24,7 +24,9 @@ Use the target the operator requested. Clarify a missing target and stop if the 
 
 For a known native AR `entry_id`, use `get_entry` on the exact form with only the needed fields. If a `query_form` filter or projection needs the entry ID field by name, first call `get_form_field_definition` with `field_id: 1` on that target and form. Verify the returned environment, form, numeric ID and nonempty `field.name`. Use that exact name wherever the query refers to the ID. A field called `Request ID` can be a different field. If the binding is missing, denied or ambiguous, stop that query and report the gap. Resolve the name again when the form or target changes. See the [entry read examples](references/entry-reads.json).
 
-Create one operation-specific Gateway plan. Display the full ID, digest, operation, target, form, entry, current and proposed values, reason, status and expiry. End the turn.
+For an explicit request to clear a field, confirm Gateway supports native clear and the field is an optional CHAR with a readable current string. Use authorized field metadata and an exact entry read. Stop if eligibility is uncertain. Only `plan_update_entry` accepts a single field set to JSON `null` for this operation. Never mix a clear with other changes or use it for a create. An omitted field, an empty string and the string `"NULL"` each have different meanings. Never substitute one for another.
+
+Create one operation-specific Gateway plan. Display the full ID, digest, operation, target, form, entry, current and proposed values, reason, status and expiry. Include `precondition` (Modified Date token), `create_backend` and `instance_id` exactly when present, preserving explicit nulls. For a clear, check the exact original string including spaces, proposed null and nonempty token. Stop on any mismatch or missing evidence. End the turn.
 
 On a follow-up about status, expiry or approval, call `get_write_plan` for the displayed target and plan ID before replying. Check each referenced plan separately. Match the returned target, ID and digest to its display. Report the fresh Gateway status. A matching `pending` plan stays pending even if the Telegram timestamp or local clock appears past `expires_at`. Report expiry only when Gateway explicitly confirms it for that lookup (for example, `WRITE_PLAN_EXPIRED`). For `WRITE_PLAN_NOT_FOUND`, say Gateway could not find the plan and its expiry is unconfirmed. If the read fails, is stale or contradicts itself, or the identity differs, report the status as unverified and stop. A status check grants no approval to apply or replace a plan.
 
@@ -38,7 +40,7 @@ Gateway: `list_targets`, `plan_create_entry`, `plan_update_entry`, `get_write_pl
 Use `apply_create_entry` or `apply_update_entry` for the approved operation when granted by the connection.
 
 ## Evidence
-Different, unavailable and partially matched verification fields remain explicit. Preserve native source identity and scope. Apply the [scope rules](references/scope.md).
+Different, unavailable and partially matched verification fields remain explicit. A clear requires positive native verification for that field. Missing or conflicting verification leaves the outcome unknown. Never retry. When authorized, independently read the same entry and compare the selected fields. A missing field cannot establish an explicit null. Preserve native source identity and scope. Apply the [scope rules](references/scope.md).
 
 ## Output
 Report the apply outcome separately from the verified fields, provenance, read time and any returned entry ID. Use a separate attributable exact-entry read when authorized. Report `instance_id` for the native CMDB identity and `entry_id` for the exact AR RequestId when returned. A missing native identity, conflict, timeout or outcome_unknown ends the sequence without retry, corrective change or automatic rollback.

@@ -44,6 +44,13 @@
       "commit": "2a2259e273f2b6f0831e13fc1ca460627fdb0011",
       "contract": "gateway-cmdb.tools.json",
       "additional_tools": 3
+    },
+    "gateway_writes": {
+      "repository": "hvolckaert/helix-mcp-gateway",
+      "tag": "v0.20.0",
+      "commit": "6f5c7ba020e9ebf0c9bd9c64c9d4ea67bd85babd",
+      "contract": "gateway-0.20.0-writes.json",
+      "additional_tools": 0
     }
   }
 }

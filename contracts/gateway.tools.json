@@ -1283,8 +1283,7 @@
               "type": [
                 "string",
                 "number",
-                "boolean",
-                "null"
+                "boolean"
               ]
             }
           },
@@ -1408,8 +1407,7 @@
               "type": [
                 "string",
                 "number",
-                "boolean",
-                "null"
+                "boolean"
               ]
             }
           },

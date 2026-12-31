@@ -17,6 +17,8 @@ PLAN_FIELDS = {
     "plan_id", "plan_digest", "operation", "environment", "form", "entry_id",
     "current_values", "proposed_values", "reason", "expires_at", "status",
 }
+WRITE_MODELS = {"0.18.0": "gateway-write-responses.json", "0.20.0": "gateway-0.20.0-writes.json"}
+PLAN_EXTENSIONS = {"create_backend", "instance_id", "precondition"}
 ORDER = ("plan", "display", "approval", "retrieve", "apply")
 PENDING = ("plan_recorded", "awaiting_write_approval", "awaiting_retrieval", "awaiting_simulated_apply")
 PREFLIGHT = {"project_id", "environment", "operation", "form", "entry_id", "values", "reason",
@@ -42,7 +44,7 @@ def write_response_schema(contracts, tool):
     return {"$ref": f"#/$defs/{model}", "$defs": contracts["$defs"]}
 
 
-def check_request(request):
+def check_request(request, gateway_version):
     keys(request, PREFLIGHT)
     op = request["operation"]
     require(request["project_id"] == PROJECT and request["environment"] == "dev", "Fixture scope mismatch")
@@ -51,8 +53,14 @@ def check_request(request):
     values = request["values"]
     require(isinstance(values, dict) and values and values.keys() <= FIELDS[op],
             "Fields outside operation-specific allowlist")
-    require(all(isinstance(v, str) and 0 < len(v) <= 128 for v in values.values()),
-            "This fictional form accepts bounded text values")
+    if None in values.values():
+        # Label is the fictional form's only optional CHAR field.
+        require(gateway_version == "0.20.0" and op == "update" and values == {"Label": None},
+                "A clear requires one optional CHAR field and the update contract")
+    else:
+        minimum = 0 if gateway_version == "0.20.0" else 1
+        require(all(isinstance(v, str) and minimum <= len(v) <= 128 for v in values.values()),
+                "This fictional form accepts bounded text values")
     require(isinstance(request["reason"], str) and 10 <= len(request["reason"].strip()) <= 512,
             "Explicit bounded reason required")
     require(isinstance(request["impact_review"], str) and request["impact_review"].strip(),
@@ -61,17 +69,25 @@ def check_request(request):
         require(type(request[key]) is bool, "Invalid synthetic access evidence")
 
 
-def check_plan(plan, request):
-    keys(plan, PLAN_FIELDS)
+def check_plan(plan, request, gateway_version):
+    optional = PLAN_EXTENSIONS.intersection(plan) if gateway_version == "0.20.0" else set()
+    keys(plan, PLAN_FIELDS | optional)
+    require(plan.get("create_backend") is None and plan.get("instance_id") is None,
+            "A generic AR plan cannot carry a CMDB identity")
     for key in ("environment", "form", "operation", "entry_id", "reason"):
         require(plan[key] == request[key], "Plan differs from the scoped request")
     require(same(plan["proposed_values"], request["values"]), "Changed proposed values")
     current = plan["current_values"]
     if request["operation"] == "create":
-        require(current is None, "Unexpected original values for a create")
+        require(current is None and plan.get("precondition") is None, "Unexpected create precondition")
     else:
         keys(current, request["values"].keys())
         require(all(v is None or isinstance(v, str) for v in current.values()), "Invalid original field type")
+        token = plan.get("precondition")
+        require(token is None or token.strip(), "Invalid update precondition")
+        if None in request["values"].values():
+            require(isinstance(current["Label"], str) and token is not None,
+                    "A clear requires the exact original string and Modified Date token")
     require(re.fullmatch(r"[0-9a-f]{32}", plan["plan_id"]) and
             re.fullmatch(r"[0-9a-f]{64}", plan["plan_digest"]), "Invalid plan binding")
     require(plan["status"] == "pending", "Plan is no longer pending")
@@ -93,6 +109,8 @@ def provenance(result, schema, operation, backend, identity, recorded_at):
 def apply_outcome(result, plan, prov_schema, attempted_at, recorded_at):
     required = {"plan_id", "operation", "environment", "form", "status", "entry_id", "reused_result"}
     require(isinstance(result, dict) and required <= result.keys(), "Incomplete applied result")
+    require(result.get("create_backend") is None and result.get("instance_id") is None,
+            "Unexpected CMDB apply identity")
     for key in ("plan_id", "operation", "environment", "form"):
         require(result[key] == plan[key], "Apply response identity mismatch")
     require(result["status"] == "applied" and type(result["reused_result"]) is bool, "Unexpected apply result")
@@ -163,18 +181,21 @@ def failure_outcome(event):
     return "blocked"
 
 
-def validate_fixture(packet):
+def validate_fixture(packet, *, gateway_version="0.18.0"):
+    require(gateway_version in WRITE_MODELS, "Unsupported Gateway write contract")
     keys(packet, {"synthetic", "actual_execution", "request", "events"})
     require(packet["synthetic"] is True and packet["actual_execution"] is False, "Synthetic material required")
     request, events = packet["request"], packet["events"]
-    check_request(request)
+    check_request(request, gateway_version)
     require(isinstance(events, list) and len(events) <= len(ORDER), "Unexpected or repeated events")
     allowed = request["policy_allowed"] and request["account_allowed"] and request["impact_assessed"]
     if not allowed:
         require(not events, "Recorded action after denied preflight")
         return "blocked"
     catalog = read_json(ROOT / "contracts/gateway.tools.json")["tools"]
-    write_contracts = read_json(ROOT / "contracts/gateway-write-responses.json")
+    write_contracts = read_json(ROOT / "contracts" / WRITE_MODELS[gateway_version])
+    if gateway_version == "0.20.0":
+        catalog["plan_update_entry"]["input_schema"] = write_contracts["update_input_schema"]
     prov_schema = read_json(ROOT / "contracts/response-subsets.json")["responses"]["gateway.get_entry"]["properties"]["provenance"]
     op = request["operation"]
     plan = None
@@ -228,7 +249,7 @@ def validate_fixture(packet):
             result = event["response"]
             validate_schema(write_response_schema(write_contracts, event["tool"]), result)
             if stage == "plan":
-                check_plan(result, request)
+                check_plan(result, request, gateway_version)
                 plan = result
             elif stage == "retrieve":
                 require(same({k: v for k, v in result.items() if k != "provenance"}, plan),
@@ -237,7 +258,10 @@ def validate_fixture(packet):
                 read = provenance(result["provenance"], prov_schema, "get_write_plan", "gateway", identity, now)
                 require(read >= instant(events[index - 1]["recorded_at"]), "Lookup predates approval")
             else:
-                return apply_outcome(result, plan, prov_schema, attempted, now)
+                outcome = apply_outcome(result, plan, prov_schema, attempted, now)
+                if None in plan["proposed_values"].values() and outcome in {"applied_unverified", "applied_different"}:
+                    return "outcome_unknown"
+                return outcome
         require(now < instant(plan["expires_at"]), "Expired plan")
         decision = PENDING[index]
     return decision
@@ -246,8 +270,10 @@ def validate_fixture(packet):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
+    parser.add_argument("--gateway-version", choices=WRITE_MODELS, default="0.18.0")
+    args = parser.parse_args()
     try:
-        decision = validate_fixture(read_json(parser.parse_args().packet))
+        decision = validate_fixture(read_json(args.packet), gateway_version=args.gateway_version)
     except (ValueError, KeyError, TypeError, AttributeError, OSError):
         print("FAIL: invalid synthetic write review or unsafe continuation")
         return 1
