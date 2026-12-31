@@ -1,8 +1,13 @@
-# Gateway compatibility and native clear
+# Gateway and Knowledge compatibility
 
 The [contract pins](../contracts/servers.lock.json) identify the source revisions
-and extensions used for offline checks. The installed Gateway, its policy and
-the connected account determine which operations are available.
+and extensions used for offline checks. The [Gateway](#gateway) and
+[Knowledge](#knowledge) checks cover independent servers.
+
+## Gateway
+
+The installed Gateway, its policy and the connected account determine
+which operations are available.
 
 | Gateway | Verified scope | Limits |
 | --- | --- | --- |
@@ -11,7 +16,7 @@ the connected account determine which operations are available.
 | 0.19.2 | All 28 input and output schemas matched 0.19.0 in an offline comparison. | The update schema still excludes null field values. |
 | 0.20.0 | [Versioned write contract](../contracts/gateway-0.20.0-writes.json) and a [live DEV test](#live-dev-test) of one optional CHAR field through Codex Desktop. | Only a single-field update can request native clear. The live result applies to this workflow in the tested client. |
 
-## Reviewing a clear
+### Reviewing a clear
 
 Gateway 0.20.0 adds JSON `null` to the values accepted by `plan_update_entry`.
 Six plan outputs also expose an optional `precondition` and allow nullable
@@ -27,7 +32,7 @@ and compare every reviewed field before one attempt. A mismatch stops the
 change. Missing or conflicting native verification leaves the outcome unknown.
 Never retry an uncertain write. See [security and approvals](../SECURITY.md).
 
-## Live DEV test
+### Live DEV test
 
 **Passed on 2026-12-31.** The connected Codex Desktop session used an installed
 Gateway 0.20.0 package. The operator confirmed the scope and reviewed possible
@@ -54,14 +59,44 @@ the selected field at read time. Other fields, downstream effects, future
 reconciliation and other clients remain unverified. This summary excludes
 operational identifiers, plan contents and record data.
 
+## Knowledge
+
+| Knowledge | Role | Verified scope |
+| --- | --- | --- |
+| [1.31.9](https://github.com/hvolckaert/helix-mcp-knowledge/commit/a5fb9e159d87173feb0724f00444692982699911) | Pinned reference | The [static catalog](../contracts/knowledge.tools.json) records nine tool signatures. The in-memory catalog matched their names, arguments, required fields and defaults. |
+| [1.31.10](https://github.com/hvolckaert/helix-mcp-knowledge/commit/e0ebaeb165dd505c88a9db204c9a67a36a4a968a) | Compatibility check | All nine input schemas and all nine output schemas matched the in-memory reference. Six read operations passed on both revisions. |
+
+### How Knowledge was checked
+
+On 2026-12-31, each Git revision ran separately with Python 3.12.3, MCP 2.2.0
+and Pydantic 2.13.5. An in-memory MCP client called `tools/list` against
+each server's temporary test application with automatic updates, watching and
+synchronization disabled. The comparison used the same capture method for
+both revisions. The static catalog alone cannot verify output schemas.
+
+The six Knowledge request and response pairs in the [catalog fixtures](../tests/fixtures/knowledge-catalog-calls.json)
+and [mixed MCP fixtures](../tests/fixtures/mcp-calls.json) validated against
+both sets of schemas. A separate exercise used synthetic indexes from the
+Knowledge test suite to check the following behavior on each revision.
+
+- `list_products`, `list_versions` and `list_projects` returned the expected catalog entries.
+- `get_sync_status` returned the requested project's indexed document count.
+- `search_docs` returned the expected result in the selected project. Calling
+  `get_section` with that result's chunk ID returned the same document and selected chunk with content.
+
+The remaining three tools received schema checks only. These results cover
+local fixtures. Deployed permissions, network transport, real indexes and
+retrieval quality remain unverified. The reference stays at 1.31.9.
+
 ## Offline validation
 
-The live test ran separately from CI. To validate a fictional transcript or
+The Gateway live test and in-memory Knowledge checks ran separately from CI. To validate a fictional transcript or
 compare local catalog captures, use the development dependencies and run
 
 ```sh
 python -m scripts.validate_write_fixture --gateway-version 0.20.0 tests/fixtures/write-clear.json
 python -m scripts.compare_contracts --baseline base.json cmdb-only.json --candidate gateway.json
+python -m scripts.compare_contracts --baseline knowledge-1.31.9.json --candidate knowledge-1.31.10.json
 ```
 
 The comparator reads UTF-8 JSON files with a `tools` object keyed by unique

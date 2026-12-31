@@ -6,7 +6,14 @@ OpenClaw, Codex and Claude Code install the same skill folders. For live investi
 
 ## Install
 
-You need Git and Python 3.12 or newer. From a Git checkout of this repository, select the revision you intend to use. Run the installer in the same environment as your client.
+You need Git and Python 3.12 or newer. Clone the repository in the environment where your client runs.
+
+```sh
+git clone https://github.com/hvolckaert/helix-agent-skills.git
+cd helix-agent-skills
+```
+
+If you already have a clone, open it instead. Check the revision with `git rev-parse HEAD` before installing. The installer reads the files committed at `HEAD`. Compare the installed commit with the revision you selected. Several commits can share a package version.
 
 This example installs all thirteen skills for OpenClaw, including its Telegram agent.
 
@@ -35,7 +42,9 @@ Gateway enforces the target, account permissions and policies. For SQL and write
 
 ## Evidence and limits
 
-Gateway 0.20.0 supports clearing one optional CHAR field with JSON `null` in a supervised update. See the [Gateway compatibility matrix and DEV test](docs/compatibility.md) for the approval and verification steps.
+Gateway 0.20.0 supports clearing one optional CHAR field with JSON `null` in a supervised update. See the [Gateway matrix and DEV test](docs/compatibility.md#gateway) for the approval and verification steps.
+
+[Knowledge 1.31.10](docs/compatibility.md#knowledge) matched the input and output schemas of all nine tools in the 1.31.9 reference. Six read operations also passed with synthetic data in memory.
 
 The procedures look at the authorized records and documentation available to your agent. For example, Atrium Integrator can attribute recorded step throughput to a job through its child transformation. Confirming which step and copy are active at a particular moment also requires a matching live status row. The procedure reports missing evidence when that row is unavailable.
 
@@ -52,6 +61,8 @@ python3 -m venv .venv
 On Windows use `.venv\Scripts\python.exe`. The suite checks skill format, contracts, approval boundaries and fictional evidence. These tests use local fixtures and do not contact Helix.
 
 Each skill's `tests/cases.json` must match the skill directory, set `synthetic` to `true` and cover positive, negative and security cases. Both `prompt` and `expected` must be nonblank strings. Run `python -m scripts.validate_skills` for the entire library or append one skill directory. Errors identify the file, zero-based row and field without printing the scenario text.
+
+To check how a client selects and uses each procedure, run the [26 fictional skill evaluation cases](docs/skill-evaluation.md). Score skill selection separately from answer quality. These manual exercises run outside CI.
 
 ## Distribution
 
